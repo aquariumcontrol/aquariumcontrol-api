@@ -1,0 +1,364 @@
+<?php
+// api.php
+require_once 'db.php';
+require_once 'functions.php';
+
+// 1. AUTHENTICATION
+// For each request, the API shall validate the credentials
+if (!isset($_SERVER['PHP_AUTH_USER'])) {
+    header('WWW-Authenticate: Basic realm="Aquarium Controller"');
+    sendJson(["error" => "Authentication required"], 401);
+}
+
+$u = $_SERVER['PHP_AUTH_USER'];
+$p = $_SERVER['PHP_AUTH_PW'];
+
+// Fetch user and hash from DB
+$stmt = $conn->prepare("SELECT password FROM users WHERE name = ?");
+$stmt->bind_param("s", $u);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows === 0) {
+    sendJson(["error" => "Invalid credentials"], 401);
+}
+
+$row = $result->fetch_assoc();
+$storedHash = $row['password'];
+
+// Requirements: "The API shall compute the hash function... when validating"
+// Using standard password_verify (assumes bcrypt hash in DB)
+if (!password_verify($p, $storedHash)) {
+    sendJson(["error" => "Invalid credentials"], 401);
+}
+$stmt->close();
+
+// 2. ROUTING
+$action = $_GET['action'] ?? '';
+
+switch ($action) {
+
+    // === GENERAL ===
+    case 'check_auth':
+        sendJson(["status" => "authorized", "message" => "Credentials valid"]);
+        break;
+
+    case 'test_hash':
+        // Requirement: "calculate the hash function of a string given as parameter"
+        $input = $_GET['string'] ?? '';
+        sendJson(["input" => $input, "hash" => password_hash($input, PASSWORD_DEFAULT)]);
+        break;
+
+    // === OVERVIEW FEATURE ===
+    case 'load_overview_signals':
+        $basePath = '/var/local/aquarium-ctrl/';
+        $data = [
+            "timestamp" => getSignalValue($basePath . 'aquarium-ctrl-ts', 'string'),
+            "waterTemperature" => getSignalValue($basePath . 'atlsscntfc-temp'),
+            "filteredWaterTemperature" => getSignalValue($basePath . 'atlsscntfc-tempfltrd'),
+            "phValue" => getSignalValue($basePath . 'atlsscntfc-ph'),
+            "filteredPhValue" => getSignalValue($basePath . 'atlsscntfc-phfltrd'),
+            "conductivity" => getSignalValue($basePath . 'atlsscntfc-conduc'),
+            "filteredConductivity" => getSignalValue($basePath . 'atlsscntfc-conducfltrd'), // Corrected name based on req context
+            "tankLevelSwitchPosition" => getSignalValue($basePath . 'tnklvlsswtch'),
+            "surfaceVentilationStatus" => getSignalValue($basePath . 'srfcvntltn', 'string'),
+            "ambientTemperature" => getSignalValue($basePath . 'ambtemp'),
+            "ambientHumidity" => getSignalValue($basePath . 'ambhum'),
+            "heatingStatus" => getSignalValue($basePath . 'htng', 'string'),
+        ];
+        sendJson($data);
+        break;
+
+    // === BALLING FEATURE ===
+    case 'load_balling_log':
+        $period = $_GET['period'] ?? '24h'; // '24h' or '7d'
+        $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
+        
+        $sql = "SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label 
+                FROM balling_log AS b 
+                LEFT JOIN balling_set_vals AS s ON b.pump_id = s.pump_id 
+                WHERE b.timestamp > (NOW() - INTERVAL $interval) 
+                ORDER BY b.timestamp";
+        
+        $res = $conn->query($sql);
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'load_balling_set_vals':
+        $res = $conn->query("SELECT pump_id, dosing_volume, label FROM balling_set_vals");
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'update_balling_set_vals':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['dosingVolume', 'pumpId'], $input);
+
+        $stmt = $conn->prepare("UPDATE balling_set_vals SET dosing_volume=? WHERE pump_id=?");
+        $stmt->bind_param("di", $input['dosingVolume'], $input['pumpId']);
+        $stmt->execute();
+        sendJson(["status" => "success"]);
+        break;
+
+    // === FEED FEATURE ===
+    case 'load_feed_log':
+        $period = $_GET['period'] ?? '24h';
+        $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
+        
+        // Corrected Query from previous discussion
+        $sql = "SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
+                FROM feed_log AS fl 
+                LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
+                WHERE fl.timestamp > (NOW() - INTERVAL $interval) 
+                ORDER BY fl.timestamp";
+        
+        $res = $conn->query($sql);
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'load_feed_profiles':
+        $res = $conn->query("SELECT * FROM feed_profiles");
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'update_feed_profile':
+        // This would require a dynamic UPDATE based on which fields are sent
+        // Implementing generic logic for brevity
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['profileId'], $input);
+        
+        // Construct dynamic update
+        $fields = [];
+        $types = "";
+        $values = [];
+        foreach($input as $key => $val) {
+            if($key !== 'profileId') {
+                $fields[] = "$key=?";
+                $types .= (is_int($val) ? "i" : "s"); // Simplified type check
+                $values[] = $val;
+            }
+        }
+        $values[] = $input['profileId'];
+        $types .= "i";
+
+        $sql = "UPDATE feed_profiles SET " . implode(", ", $fields) . " WHERE profile_id=?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param($types, ...$values);
+        $stmt->execute();
+        sendJson(["status" => "success"]);
+        break;
+
+    case 'create_feed_profile':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['profileName'], $input);
+
+        // Check existence
+        $check = $conn->prepare("SELECT profile_id FROM feed_profiles WHERE profile_name = ?");
+        $check->bind_param("s", $input['profileName']);
+        $check->execute();
+        if ($check->get_result()->num_rows > 0) {
+            sendJson(["error" => "Profile already exists"], 409);
+        }
+
+        $stmt = $conn->prepare("INSERT INTO feed_profiles(profile_name) VALUES(?)");
+        $stmt->bind_param("s", $input['profileName']);
+        if ($stmt->execute()) {
+            sendJson(["status" => "success", "id" => $conn->insert_id]);
+        } else {
+            sendJson(["error" => "Insert failed"], 500);
+        }
+        break;
+
+    case 'execute_feed_profile':
+        $id = $_GET['profileId'] ?? null;
+        if (!$id) sendJson(["error" => "Missing profileId"], 400);
+
+        // Check existence
+        $check = $conn->prepare("SELECT profile_id FROM feed_profiles WHERE profile_id = ?");
+        $check->bind_param("i", $id);
+        $check->execute();
+        if ($check->get_result()->num_rows === 0) {
+            sendJson(["error" => "Profile not found"], 404);
+        }
+
+        $output = executeCommand("/usr/local/bin/aquarium_client feed execute " . escapeshellarg($id));
+        sendJson(["status" => "executed", "output" => $output]);
+        break;
+
+    case 'delete_feed_profile':
+        $id = $_GET['profileId'] ?? null;
+        if (!$id) sendJson(["error" => "Missing profileId"], 400);
+        
+        $stmt = $conn->prepare("DELETE FROM feed_profiles WHERE profile_id=?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        sendJson(["status" => "deleted"]);
+        break;
+
+    case 'create_feed_schedule_entry':
+        $sql = "SELECT fs.timestamp, fs.profile_id, fp.profile_name, fs.is_weekly, fs.is_daily 
+                FROM feed_schedule AS fs 
+                LEFT JOIN feed_profiles AS fp ON fs.profile_id = fp.profile_id";
+        $res = $conn->query($sql);
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'update_feed_schedule_entry':
+        // Requirements: "Combined transaction of DELETE and INSERT"
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['scheduleTimestamp', 'profileId', 'scheduleRepeatWeekly', 'scheduleRepeatDaily'], $input);
+
+        $conn->begin_transaction();
+        try {
+            // Delete existing
+            $del = $conn->prepare("DELETE FROM feed_schedule WHERE timestamp=?");
+            $del->bind_param("s", $input['scheduleTimestamp']);
+            $del->execute();
+
+            // Insert new
+            $ins = $conn->prepare("INSERT into feed_schedule(timestamp, profile_id, is_weekly, is_daily) VALUES(?, ?, ?, ?)");
+            $ins->bind_param("siii", $input['scheduleTimestamp'], $input['profileId'], $input['scheduleRepeatWeekly'], $input['scheduleRepeatDaily']);
+            $ins->execute();
+            
+            $conn->commit();
+            sendJson(["status" => "success"]);
+        } catch (Exception $e) {
+            $conn->rollback();
+            sendJson(["error" => "Transaction failed: " . $e->getMessage()], 500);
+        }
+        break;
+    
+    case 'delete_feed_schedule_entry':
+        $ts = $_GET['timestamp'] ?? null;
+        if (!$ts) sendJson(["error" => "Missing TimeStamp"], 400);
+        
+        $stmt = $conn->prepare("DELETE FROM feed_schedule WHERE timestamp=?");
+        $stmt->bind_param("s", $ts);
+        $stmt->execute();
+        sendJson(["status" => "deleted"]);
+        break;
+
+    // === HEATING FEATURE ===
+    case 'load_heating_set_vals':
+        $res = $conn->query("SELECT heating_switch_off_temp, heating_switch_on_temp FROM heating_set_vals");
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'update_heating_vals':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['heatingSwitchOnTemp', 'heatingSwitchOffTemp'], $input);
+        
+        // Req note: Overwrite all entries
+        $stmt = $conn->prepare("UPDATE heating_set_vals SET heating_switch_on_temp=?, heating_switch_off_temp=?");
+        $stmt->bind_param("dd", $input['heating_switch_on_temp'], $input['heating_switch_off_temp']);
+        $stmt->execute();
+        sendJson(["status" => "success"]);
+        break;
+
+    case 'load_heating_stats':
+        $res = $conn->query("SELECT date, energy, ambient_temp_average, water_temp_average, heating_control_runtime FROM heating_stats");
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    // === REFILL FEATURE ===
+    case 'load_refill_log':
+        $period = $_GET['period'] ?? '24h';
+        $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
+        
+        $sql = "SELECT timestamp, duration, volume, error_code FROM refill_log WHERE Timestamp > (NOW() - INTERVAL $interval)";
+        $res = $conn->query($sql);
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'load_refill_state':
+        $path = '/var/local/aquarium-ctrl/refillctrl';
+        sendJson(["refill_control_state" => getSignalValue($path, 'string')]);
+        break;
+
+    case 'set_refill_state':
+        $cmd = $_GET['command'] ?? ''; // reset, start, stop
+        $validCmds = ['reset', 'start', 'stop'];
+        if (!in_array($cmd, $validCmds)) sendJson(["error" => "Invalid command"], 400);
+
+        $output = executeCommand("/usr/local/bin/aquarium_client refill " . escapeshellarg($cmd));
+        sendJson(["status" => "executed", "output" => $output]);
+        break;
+
+    // === ACTUATOR SCHEDULE FEATURE ===
+    case 'load_actuator_schedule':
+        $res = $conn->query("SELECT schedule_type, start_time, stop_time, is_active FROM schedule");
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'update_actuator_schedule':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        
+        // Check all required keys exist
+        $required = [
+            'ballingRangeStartTime', 'ballingRangeFinishTime', 'ballingRangeIsActive',
+            'refillRangeStartTime', 'refillRangeFinishTime', 'refillRangeIsActive',
+            'ventilationRangeStartTime', 'ventilationRangeFinishTime', 'ventilationRangeIsActive',
+            'heatingRangeStartTime', 'heatingRangeFinishTime', 'heatingRangeIsActive'
+        ];
+        requireParams($required, $input);
+
+        $conn->begin_transaction();
+        try {
+            $stmt = $conn->prepare("UPDATE schedule SET start_time=?, stop_time=?, is_active=? WHERE schedule_type=?");
+            
+            // Helper local function for binding
+            $updateType = function($type, $start, $end, $active) use ($stmt) {
+                $stmt->bind_param("ssis", $start, $end, $active, $type);
+                $stmt->execute();
+            };
+
+            $updateType("balling", $input['ballingRangeStartTime'], $input['ballingRangeFinishTime'], $input['ballingRangeIsActive']);
+            $updateType("refill", $input['refillRangeStartTime'], $input['refillRangeFinishTime'], $input['refillRangeIsActive']);
+            $updateType("ventilation", $input['ventilationRangeStartTime'], $input['ventilationRangeFinishTime'], $input['ventilationRangeIsActive']);
+            $updateType("heating", $input['heatingRangeStartTime'], $input['heatingRangeFinishTime'], $input['heatingRangeIsActive']);
+
+            $conn->commit();
+            sendJson(["status" => "success"]);
+        } catch (Exception $e) {
+            $conn->rollback();
+            sendJson(["error" => "Update failed: " . $e->getMessage()], 500);
+        }
+        break;
+
+    // === TIME DATA FEATURE ===
+    case 'load_time_data':
+        $sql = "SELECT timestamp, water_temperature, water_temperature_filtered, ph_value, ph_value_filtered, conductivity, 
+                conductivity_filtered, refill_in_progress, tank_level_switch_position, tank_level_switch_invalid, 
+                tank_level_switch_position_stabilized, surface_ventilation_status, ambient_temperature, ambient_humidity, heater_status 
+                FROM data 
+                WHERE (timestamp > (CURRENT_TIMESTAMP() - INTERVAL 1 DAY))";
+        $res = $conn->query($sql);
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    // === VENTILATION FEATURE ===
+    case 'load_ventilation_set_vals':
+        $res = $conn->query("SELECT ventilation_switch_off_temp, ventilation_switch_on_temp FROM ventilation_set_vals");
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
+    case 'update_ventilation_set_vals':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['ventilationSwitchOnTemp', 'ventilationSwitchOffTemp'], $input);
+        
+        $stmt = $conn->prepare("UPDATE ventilation_set_vals SET ventilation_switch_on_temp=?, ventilation_switch_off_temp=?");
+        $stmt->bind_param("dd", $input['ventilationSwitchOnTemp'], $input['ventilationSwitchOffTemp']);
+        $stmt->execute();
+        sendJson(["status" => "success"]);
+        break;
+
+    default:
+        sendJson(["error" => "Invalid or missing action parameter"], 400);
+}
+?>
