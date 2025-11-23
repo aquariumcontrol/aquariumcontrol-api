@@ -198,11 +198,33 @@ switch ($action) {
         break;
 
     case 'create_feed_schedule_entry':
-        $sql = "SELECT fs.timestamp, fs.profile_id, fp.profile_name, fs.is_weekly, fs.is_daily 
-                FROM feed_schedule AS fs 
-                LEFT JOIN feed_profiles AS fp ON fs.profile_id = fp.profile_id";
-        $res = $conn->query($sql);
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['profileId', 'timestamp', 'schedulIsWeekly', 'scheduleIsDaily'], $input);
+
+        // Check existence of feed profile
+        $check_feed_profile = $conn->prepare("SELECT profile_id FROM feed_profiles WHERE profile_id = ?");
+        $check_feed_profile->bind_param("s", $input['profileId']);
+        $check_feed_profile->execute();
+        if ($check_feed_profile->get_result()->num_rows == 0) {
+            sendJson(["error" => "Profile does not exist"], 409);
+        }
+
+        // Check if timestamp already exists
+        $check_timestamp = $conn->prepare("SELECT timestamp FROM feed_schedule WHERE timestamp = ?");
+        $check_timestamp->bind_param("s", $input['timestamp']);
+        $check_timestamp->execute();
+        if ($check_timestamp->get_result()->num_rows > 0) {
+            sendJson(["error" => "Timestamp already exists"], 409);
+        }
+
+        $stmt = $conn->prepare("INSERT INTO feed_schedule(timestamp, profile_id, is_weekly, is_daily) VALUES(?, ?, ?, ?)");
+        $stmt->bind_param("siii", $input['timestamp'], $input['profileId'], $input['scheduleIsWeekly'], $input['scheduleIsDaily']);
+        if ($stmt->execute()) {
+            sendJson(["status" => "success", "id" => $conn->insert_id]);
+        } else {
+            sendJson(["error" => "Insert failed"], 500);
+        }
         break;
 
     case 'update_feed_schedule_entry':
@@ -232,11 +254,12 @@ switch ($action) {
         break;
     
     case 'delete_feed_schedule_entry':
-        $ts = $_GET['timestamp'] ?? null;
-        if (!$ts) sendJson(["error" => "Missing TimeStamp"], 400);
-        
+       if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
+        $input = json_decode(file_get_contents('php://input'), true);
+        requireParams(['timestamp'], $input);
+
         $stmt = $conn->prepare("DELETE FROM feed_schedule WHERE timestamp=?");
-        $stmt->bind_param("s", $ts);
+        $stmt->bind_param("s", $input['timestamp']);
         $stmt->execute();
         sendJson(["status" => "deleted"]);
         break;
@@ -247,14 +270,14 @@ switch ($action) {
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
-    case 'update_heating_vals':
+    case 'update_heating_set_vals':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
         requireParams(['heatingSwitchOnTemp', 'heatingSwitchOffTemp'], $input);
         
         // Req note: Overwrite all entries
         $stmt = $conn->prepare("UPDATE heating_set_vals SET heating_switch_on_temp=?, heating_switch_off_temp=?");
-        $stmt->bind_param("dd", $input['heating_switch_on_temp'], $input['heating_switch_off_temp']);
+        $stmt->bind_param("dd", $input['heatingSwitchOnTemp'], $input['heatingSwitchOffTemp']);
         $stmt->execute();
         sendJson(["status" => "success"]);
         break;

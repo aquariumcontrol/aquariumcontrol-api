@@ -50,7 +50,7 @@ function getSignalValue($path, $type = 'float') {
     
     // MOCK DATA for Development/MacBook
     if ($type === 'float') return (float)rand(200, 300) / 10; // e.g. 25.5
-    return "ACTIVE (MOCKED)";
+    return "MOCK VALUE";
 }
 
 // Helper to execute shell scripts safely
