@@ -1,0 +1,81 @@
+{
+  "info": {
+    "_postman_id": "b9b604df-5401-4279-986c-76ea6e55e2dc",
+    "name": "Time data",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50234613",
+    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-b9b604df-5401-4279-986c-76ea6e55e2dc?action=share&source=collection_link&creator=50234613"
+  },
+  "item": [
+    {
+      "name": "Load time data",
+      "id": "76004759-fa53-4313-ab18-b43b51da8458",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=load_time_data",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_time_data"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "r00th3r",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "uwe",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "3d531505-6f69-4096-a766-08b6bae8b577",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "53badadd-2088-4e15-a5a7-d0ca27fa266c",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "87a2c293-c01c-4a13-9691-c137990dde19",
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

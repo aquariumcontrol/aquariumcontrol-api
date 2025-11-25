@@ -1,0 +1,141 @@
+{
+  "info": {
+    "_postman_id": "1f04a788-e620-45d8-b2ec-777768081b6c",
+    "name": "Balling",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50234613",
+    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-1f04a788-e620-45d8-b2ec-777768081b6c?action=share&source=collection_link&creator=50234613"
+  },
+  "item": [
+    {
+      "name": "Load Balling log",
+      "id": "177c1b84-a5d0-4a6a-a85f-d0491b9b6146",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=load_balling_log&period=7d",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_balling_log"
+            },
+            {
+              "key": "period",
+              "value": "7d"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Load Balling set values",
+      "id": "b59fb627-d415-45ad-ab59-f32b2c02533f",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=load_balling_set_vals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_balling_set_vals"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Balling set values",
+      "id": "7fddb6ab-2dbc-46f8-aaec-ccf2547d4969",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"pumpId\": 1,\n    \"dosingVolume\": 0.45\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api.php?action=update_balling_set_vals",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api.php"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "update_balling_set_vals"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "r00th3r",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "uwe",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "988f3db9-128d-4d09-8ee7-8cc9a6ad0e63",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "03255a36-bd27-4b07-9058-4d5452f0eeee",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "b8f8f3f7-fd72-41ed-8925-e9f91b89a5a2",
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

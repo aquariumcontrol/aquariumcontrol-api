@@ -20,6 +20,31 @@ function convertKeysToCamelCase($data) {
     return $result;
 }
 
+// Helper to convert camelCase keys to snake_case (JSON -> DB)
+function convertKeysToSnakeCase($data) {
+    $result = [];
+    foreach ($data as $key => $value) {
+        // Step 1: Insert underscore between letters and numbers (feed01 -> feed_01)
+        // Looks for a non-digit followed by a digit
+        $snakeKey = preg_replace('/(?<=\D)(?=\d)/', '_', $key);
+        
+        // Step 2: Insert underscore before uppercase letters (01Duration -> 01_Duration)
+        // Looks for an uppercase letter that is not at the start
+        $snakeKey = preg_replace('/(?<!^)[A-Z]/', '_$0', $snakeKey);
+        
+        // Step 3: Lowercase the entire string
+        $snakeKey = strtolower($snakeKey);
+
+        // Recursively fix nested arrays if needed
+        if (is_array($value)) {
+            $value = convertKeysToSnakeCase($value);
+        }
+        
+        $result[$snakeKey] = $value;
+    }
+    return $result;
+}
+
 // Helper to send JSON response with proper headers and converted content
 function sendJson($data, $code = 200) {
     // conversion to camelCase

@@ -1,0 +1,121 @@
+{
+  "info": {
+    "_postman_id": "1d6d1aa5-9682-4965-afd3-85bd1eb22ad9",
+    "name": "General",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50234613",
+    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-1d6d1aa5-9682-4965-afd3-85bd1eb22ad9?action=share&source=collection_link&creator=50234613"
+  },
+  "item": [
+    {
+      "name": "Hash test",
+      "id": "fb0fbd7e-11b0-488c-ad91-5ab91f8fc274",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "r00th3r",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "uwe",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=test_hash&hash=\"dummy\"",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "test_hash"
+            },
+            {
+              "key": "hash",
+              "value": "\"dummy\""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Check authorization",
+      "id": "980767fb-015e-4aaf-a2f8-2c67ff1184f4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=check_auth",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "check_auth"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "r00th3r",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "uwe",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "d69c3ebd-80a7-471f-a76c-7bf734dda768",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "9bc821c7-7cc6-4601-a7bf-334eaa45f634",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "8026b992-fa27-4736-8b80-c807ecfb58fc",
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "info": {
+    "_postman_id": "79b235dc-566b-44f6-aef9-0f885fde0f69",
+    "name": "Refill",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50234613",
+    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-79b235dc-566b-44f6-aef9-0f885fde0f69?action=share&source=collection_link&creator=50234613"
+  },
+  "item": [
+    {
+      "name": "Load refill log",
+      "id": "6354e5b8-07f1-46b3-a719-c73ebb0b0c3d",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}?action=load_refill_log&period=7d",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_refill_log"
+            },
+            {
+              "key": "period",
+              "value": "7d"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Load refill control state",
+      "id": "e0d63c4e-79e5-49f3-85aa-797265bf6532",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=load_refill_state",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_refill_state"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Set refill control state",
+      "id": "58ba15c4-c75d-455a-a9d7-0d889501f8a0",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}?action=set_refill_state&command=reset",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "set_refill_state"
+            },
+            {
+              "key": "command",
+              "value": "reset"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "r00th3r",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "uwe",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "41320301-0d39-48ce-ac6d-c7011668ef6a",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "48d2848b-d918-440a-8132-e5dd6276fe3d",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "ce9087b4-a625-4352-9397-bdfc6c96e5db",
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

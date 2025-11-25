@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "c9df37e8-56eb-4a2c-b536-6339297852bb",
+    "name": "Ventilation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Reset database",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "92de25e7-fd83-46fa-93c5-964a245d1513",
+            "exec": [
+              "pm.test(\"Database Reset Successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.status).to.eql(\"reset_complete\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "572725a7-a521-4b50-add5-9928280437bb",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "id": "40dc0111-6b63-46c6-80f4-58bbd9b5a580",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/test_reset_db.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "test_reset_db.php"
+          ]
+        },
+        "description": "This request is preparing the database for testing:\n\n- truncate the heating_set_vals table\n    \n- add set values 26.0 and 25.0"
+      }
+    },
+    {
+      "name": "Initial Load ventilation set values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "cb8489f1-29be-40f8-8d0e-ba8dbcf802c7",
+            "exec": [
+              "pm.test(\"Initial Ventilation Set Values Correct\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);",
+              "",
+              "    // 4. Assert values",
+              "    var settings = jsonData[0];",
+              "    ",
+              "    pm.expect(settings).to.have.property(\"ventilationSwitchOffTemp\");",
+              "    pm.expect(settings).to.have.property(\"ventilationSwitchOnTemp\");",
+              "",
+              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"initialVentilationSwitchOnTemp\")",
+              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"initialVentilationSwitchOffTemp\")",
+              "    ",
+              "    pm.expect(parseFloat(settings.ventilationSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
+              "    pm.expect(parseFloat(settings.ventilationSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "0d2edd48-3e9a-421a-9d6d-d53804705d82",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "id": "df27567e-af5c-433c-b2d0-a481fc725c15",
+      "request": {
+        "method": "GET",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ventilationSwitchOnTemp\": {{initialVentilationSwitchOnTemp}},\n    \"ventilationSwitchOffTemp\": {{initialVentilationSwitchOffTemp}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}?action=load_ventilation_set_vals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_ventilation_set_vals"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update ventilation set values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "7d5fc525-bff6-4fec-b3da-0fc8ada9c6f8",
+            "exec": [
+              "pm.test(\"Update Request Accepted\", function () {",
+              "    // 1. Check HTTP 200 OK",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Check the API response body",
+              "    var jsonData = pm.response.json();",
+              "    ",
+              "    // API returns { \"status\": \"success\" }",
+              "    pm.expect(jsonData).to.have.property(\"status\");",
+              "    pm.expect(jsonData.status).to.eql(\"success\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "id": "b66cc07c-06af-4b5b-9fb6-e073b24a805b",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ventilationSwitchOnTemp\": 28.45,\n    \"ventilationSwitchOffTemp\": 23.3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}?action=update_ventilation_set_vals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "update_ventilation_set_vals"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Secondary Load ventilation set values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "cb8489f1-29be-40f8-8d0e-ba8dbcf802c7",
+            "exec": [
+              "pm.test(\"Secondary Ventilation Set Values Correct\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);",
+              "",
+              "    // 4. Assert values",
+              "    var settings = jsonData[0];",
+              "    ",
+              "    pm.expect(settings).to.have.property(\"ventilationSwitchOffTemp\");",
+              "    pm.expect(settings).to.have.property(\"ventilationSwitchOnTemp\");",
+              "",
+              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"secondaryVentilationSwitchOnTemp\")",
+              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"secondaryVentilationSwitchOffTemp\")",
+              "    ",
+              "    pm.expect(parseFloat(settings.ventilationSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
+              "    pm.expect(parseFloat(settings.ventilationSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "id": "753dd807-286a-4bb5-adc8-9eef4ae4b6f7",
+      "request": {
+        "method": "GET",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ventilationSwitchOnTemp\": {{secondaryVentilationSwitchOnTemp}},\n    \"ventilationSwitchOffTemp\": {{secondaryVentilationSwitchOffTemp}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}?action=load_ventilation_set_vals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_ventilation_set_vals"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "password123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "id": "41c2042a-46e8-4862-acf3-9c5580fb66fa",
+      "key": "initialVentilationSwitchOnTemp",
+      "value": ""
+    },
+    {
+      "id": "e77384fc-7528-4240-a885-f50a7fad11fa",
+      "key": "initialVentilationSwitchOffTemp",
+      "value": ""
+    },
+    {
+      "id": "f0dfffdc-7e4d-42d2-a04d-63438b833e68",
+      "key": "secondaryVentilationSwitchOnTemp",
+      "value": ""
+    },
+    {
+      "id": "d74ae669-f503-40d2-8b29-5d72bc48d4b8",
+      "key": "secondaryVentilationSwitchOffTemp",
+      "value": ""
+    },
+    {
+      "id": "59e0f141-a1db-47aa-b528-8b5533a09a7d",
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}

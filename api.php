@@ -105,7 +105,6 @@ switch ($action) {
         $period = $_GET['period'] ?? '24h';
         $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
         
-        // Corrected Query from previous discussion
         $sql = "SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
                 FROM feed_log AS fl 
                 LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
@@ -128,18 +127,24 @@ switch ($action) {
         $input = json_decode(file_get_contents('php://input'), true);
         requireParams(['profileId'], $input);
         
+        // Convert input keys to snake_case for database compatibility
+        // Note: This relies on the convertKeysToSnakeCase function in functions.php
+        $dbData = convertKeysToSnakeCase($input);
+        
         // Construct dynamic update
         $fields = [];
         $types = "";
         $values = [];
-        foreach($input as $key => $val) {
-            if($key !== 'profileId') {
+        foreach($dbData as $key => $val) {
+            // Skip the ID in the SET clause, it goes in WHERE
+            if($key !== 'profile_id') {
                 $fields[] = "$key=?";
                 $types .= (is_int($val) ? "i" : "s"); // Simplified type check
                 $values[] = $val;
             }
         }
-        $values[] = $input['profileId'];
+        // Use the snake_case key for the ID
+        $values[] = $dbData['profile_id'];
         $types .= "i";
 
         $sql = "UPDATE feed_profiles SET " . implode(", ", $fields) . " WHERE profile_id=?";
@@ -197,10 +202,20 @@ switch ($action) {
         sendJson(["status" => "deleted"]);
         break;
 
+    case 'load_feed_schedule':       
+        $sql = "SELECT fs.timestamp, fs.profile_id, fp.profile_name, fs.is_weekly, fs.is_daily
+                FROM feed_schedule AS fs
+                LEFT JOIN feed_profiles AS fp
+                ON fs.profile_id = fp.profile_id;";
+        
+        $res = $conn->query($sql);
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
+
     case 'create_feed_schedule_entry':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
-        requireParams(['profileId', 'timestamp', 'schedulIsWeekly', 'scheduleIsDaily'], $input);
+        requireParams(['profileId', 'timestamp', 'scheduleIsWeekly', 'scheduleIsDaily'], $input);
 
         // Check existence of feed profile
         $check_feed_profile = $conn->prepare("SELECT profile_id FROM feed_profiles WHERE profile_id = ?");
@@ -221,7 +236,7 @@ switch ($action) {
         $stmt = $conn->prepare("INSERT INTO feed_schedule(timestamp, profile_id, is_weekly, is_daily) VALUES(?, ?, ?, ?)");
         $stmt->bind_param("siii", $input['timestamp'], $input['profileId'], $input['scheduleIsWeekly'], $input['scheduleIsDaily']);
         if ($stmt->execute()) {
-            sendJson(["status" => "success", "id" => $conn->insert_id]);
+            sendJson(["status" => "success"]);
         } else {
             sendJson(["error" => "Insert failed"], 500);
         }
@@ -231,18 +246,18 @@ switch ($action) {
         // Requirements: "Combined transaction of DELETE and INSERT"
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
-        requireParams(['scheduleTimestamp', 'profileId', 'scheduleRepeatWeekly', 'scheduleRepeatDaily'], $input);
+        requireParams(['timestamp', 'profileId', 'isWeekly', 'isDaily'], $input);
 
         $conn->begin_transaction();
         try {
             // Delete existing
             $del = $conn->prepare("DELETE FROM feed_schedule WHERE timestamp=?");
-            $del->bind_param("s", $input['scheduleTimestamp']);
+            $del->bind_param("s", $input['timestamp']);
             $del->execute();
 
             // Insert new
             $ins = $conn->prepare("INSERT into feed_schedule(timestamp, profile_id, is_weekly, is_daily) VALUES(?, ?, ?, ?)");
-            $ins->bind_param("siii", $input['scheduleTimestamp'], $input['profileId'], $input['scheduleRepeatWeekly'], $input['scheduleRepeatDaily']);
+            $ins->bind_param("siii", $input['timestamp'], $input['profileId'], $input['isWeekly'], $input['isDaily']);
             $ins->execute();
             
             $conn->commit();

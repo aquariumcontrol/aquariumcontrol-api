@@ -1,0 +1,88 @@
+{
+  "info": {
+    "_postman_id": "561baf68-5ecd-4163-adf5-bf410cbd165f",
+    "name": "Overview",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50234613",
+    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-561baf68-5ecd-4163-adf5-bf410cbd165f?action=share&source=collection_link&creator=50234613"
+  },
+  "item": [
+    {
+      "name": "Load overview signals",
+      "id": "76063c0e-33a5-4e2b-99cd-7bd374e870e2",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}?action=load_overview_signals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_overview_signals"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "r00th3r",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "uwe",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "7743f590-ca9b-4125-8410-48123c53c79c",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "486cbae4-039e-4956-a78e-0aa4232c8552",
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "d79c0b16-d19b-46f4-91c1-633dca71abba",
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
