@@ -2,17 +2,90 @@
   "info": {
     "_postman_id": "1f04a788-e620-45d8-b2ec-777768081b6c",
     "name": "Balling",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "50234613",
-    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-1f04a788-e620-45d8-b2ec-777768081b6c?action=share&source=collection_link&creator=50234613"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
+      "name": "Reset database",
+      "id": "65396721-e1c2-43f9-bca9-5d7c59b48c90",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/test_reset_db.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "test_reset_db.php"
+          ]
+        }
+      }
+    },
+    {
       "name": "Load Balling log",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "9fa24f9f-cd56-4eaa-93fe-b58d67b1db9f",
+            "exec": [
+              "pm.test(\"Balling log transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);",
+              "",
+              "    // 4. Assert values",
+              "    var ballingLogEntry = jsonData[0];",
+              "    ",
+              "    pm.expect(ballingLogEntry).to.have.property(\"timestamp\");",
+              "    pm.expect(ballingLogEntry).to.have.property(\"pumpId\");",
+              "    pm.expect(ballingLogEntry).to.have.property(\"dosingVolume\");",
+              "    pm.expect(ballingLogEntry).to.have.property(\"label\");",
+              "",
+              "    var expectedLogTime = pm.collectionVariables.get(\"expectedLogTime\")",
+              "    var expectedLogPumpId = pm.collectionVariables.get(\"expectedLogPumpId\")",
+              "    var expectedLogDosingVolume = pm.collectionVariables.get(\"expectedLogDosingVolume\")",
+              "    var expectedLogLabel = pm.collectionVariables.get(\"expectedLogLabel\")",
+              "    ",
+              "    // Calculate \"Today's Date\" in YYYY-MM-DD format",
+              "    var today = new Date();",
+              "    var yyyy = today.getFullYear();",
+              "    var mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed",
+              "    var dd = String(today.getDate()).padStart(2, '0');",
+              "    ",
+              "    var expectedLogDate = yyyy + '-' + mm + '-' + dd;",
+              "    var expectedLogTimestamp = expectedLogDate + \" \" + expectedLogTime; ",
+              "",
+              "    pm.expect(parseFloat(ballingLogEntry.timestamp)).to.eql(parseFloat(expectedLogTimestamp));",
+              "    pm.expect(parseFloat(ballingLogEntry.pumpId)).to.eql(parseFloat(expectedLogPumpId));",
+              "    pm.expect(parseFloat(ballingLogEntry.dosingVolume)).to.eql(parseFloat(expectedLogDosingVolume));",
+              "    pm.expect(parseFloat(ballingLogEntry.label)).to.eql(parseFloat(expectedLogLabel));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "13442d53-df94-4416-9aba-5bf7a39789e7",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "177c1b84-a5d0-4a6a-a85f-d0491b9b6146",
       "request": {
         "method": "GET",
-        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=load_balling_log&period=7d",
           "host": [
@@ -29,15 +102,59 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
-      "name": "Load Balling set values",
+      "name": "Initial Load Balling set values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "df7445fb-7527-42e5-b143-8df4a189188a",
+            "exec": [
+              "pm.test(\"Balling set values transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(2);",
+              "",
+              "    // 4. Assert values",
+              "    var ballingSetValue = jsonData[0];",
+              "    ",
+              "    pm.expect(ballingSetValue).to.have.property(\"pumpId\");",
+              "    pm.expect(ballingSetValue).to.have.property(\"dosingVolume\");",
+              "    pm.expect(ballingSetValue).to.have.property(\"label\");",
+              "",
+              "    var expectedSetValPumpId = pm.collectionVariables.get(\"expectedSetValPumpId\")",
+              "    var expectedSetValDosingVolume = pm.collectionVariables.get(\"expectedInitialSetValDosingVolume\")",
+              "    var expectedSetValLabel = pm.collectionVariables.get(\"expectedSetValLabel\")",
+              "    ",
+              "    pm.expect(parseInt(ballingSetValue.pumpId)).to.eql(parseInt(expectedSetValPumpId));",
+              "    pm.expect(parseFloat(ballingSetValue.dosingVolume)).to.eql(parseFloat(expectedSetValDosingVolume));",
+              "    pm.expect(ballingSetValue.label).to.eql(expectedSetValLabel);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "a3020a26-cb97-4372-9532-0f52567d172b",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "b59fb627-d415-45ad-ab59-f32b2c02533f",
       "request": {
         "method": "GET",
-        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=load_balling_set_vals",
           "host": [
@@ -50,15 +167,53 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "Update Balling set values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "e8d64046-b748-4b12-adb6-646c9e291362",
+            "exec": [
+              "pm.test(\"Balling set values updated.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an object",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "",
+              "    // 4. Assert values",
+              "    var ballingSetValueUpdateResponse = jsonData;",
+              "    ",
+              "    pm.expect(ballingSetValueUpdateResponse).to.have.property(\"status\");",
+              "",
+              "    var ballingSetValueUpdateResponseValue = pm.collectionVariables.get(\"ballingSetValueUpdateResponseValue\");",
+              "    ",
+              "    pm.expect(ballingSetValueUpdateResponse.status).to.eql(ballingSetValueUpdateResponseValue);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "0032cca4-b964-4232-aa34-2c0b03cd004a",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "7fddb6ab-2dbc-46f8-aaec-ccf2547d4969",
       "request": {
         "method": "POST",
-        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"pumpId\": 1,\n    \"dosingVolume\": 0.45\n}",
@@ -85,8 +240,72 @@
             }
           ]
         }
-      },
-      "response": []
+      }
+    },
+    {
+      "name": "Secondary Load Balling set values",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "df7445fb-7527-42e5-b143-8df4a189188a",
+            "exec": [
+              "pm.test(\"Balling set values transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(2);",
+              "",
+              "    // 4. Assert values",
+              "    var ballingSetValue = jsonData[0];",
+              "    ",
+              "    pm.expect(ballingSetValue).to.have.property(\"pumpId\");",
+              "    pm.expect(ballingSetValue).to.have.property(\"dosingVolume\");",
+              "    pm.expect(ballingSetValue).to.have.property(\"label\");",
+              "",
+              "    var expectedSetValPumpId = pm.collectionVariables.get(\"expectedSetValPumpId\")",
+              "    var expectedSetValDosingVolume = pm.collectionVariables.get(\"expectedSecondarySetValDosingVolume\")",
+              "    var expectedSetValLabel = pm.collectionVariables.get(\"expectedSetValLabel\")",
+              "    ",
+              "    pm.expect(parseInt(ballingSetValue.pumpId)).to.eql(parseInt(expectedSetValPumpId));",
+              "    pm.expect(parseFloat(ballingSetValue.dosingVolume)).to.eql(parseFloat(expectedSetValDosingVolume));",
+              "    pm.expect(ballingSetValue.label).to.eql(expectedSetValLabel);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "a3020a26-cb97-4372-9532-0f52567d172b",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "id": "918005d7-b706-4195-915e-d3610772fb84",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}?action=load_balling_set_vals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "load_balling_set_vals"
+            }
+          ]
+        }
+      }
     }
   ],
   "auth": {
@@ -94,48 +313,71 @@
     "basic": [
       {
         "key": "password",
-        "value": "r00th3r",
+        "value": "password123",
         "type": "string"
       },
       {
         "key": "username",
-        "value": "uwe",
+        "value": "admin",
         "type": "string"
       }
     ]
   },
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "id": "988f3db9-128d-4d09-8ee7-8cc9a6ad0e63",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "id": "03255a36-bd27-4b07-9058-4d5452f0eeee",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    }
-  ],
   "variable": [
     {
-      "id": "b8f8f3f7-fd72-41ed-8925-e9f91b89a5a2",
+      "id": "5745daca-43b8-4063-b038-cc33e1c46687",
       "key": "baseUrl",
-      "value": "",
-      "type": "default"
+      "value": ""
+    },
+    {
+      "id": "b0eac4d3-632c-4a8d-a5f0-27e864d570a2",
+      "key": "expectedLogTime",
+      "value": ""
+    },
+    {
+      "id": "2d9b6055-e49b-41a0-a93f-2744d99199d7",
+      "key": "expectedLogPumpId",
+      "value": ""
+    },
+    {
+      "id": "2f05b908-8cf8-4c41-9e1e-1a14aa8744c5",
+      "key": "expectedLogDosingVolume",
+      "value": ""
+    },
+    {
+      "id": "bd0586bc-f236-4d86-b428-4bd4fde5506c",
+      "key": "expectedLogLabel",
+      "value": ""
+    },
+    {
+      "id": "ee7ed980-b711-49b8-9a78-8034e712c7ae",
+      "key": "expectedSetValPumpId",
+      "value": ""
+    },
+    {
+      "id": "6c77b5d5-69da-4f56-9d43-6ac006685e2e",
+      "key": "expectedInitialSetValDosingVolume",
+      "value": ""
+    },
+    {
+      "id": "5fbe9c63-b76d-413b-9574-1de420d60569",
+      "key": "expectedSetValLabel",
+      "value": ""
+    },
+    {
+      "id": "3cc2ef9b-142f-4aaa-b14a-1c8421f7c2fd",
+      "key": "ballingSetValueUpdateResponseValue",
+      "value": ""
+    },
+    {
+      "id": "bb1d9643-43a2-4f64-b138-ab3656e30979",
+      "key": "ballingSetValueUpdateResponseLabel",
+      "value": ""
+    },
+    {
+      "id": "e51f7f42-177c-4222-ab0f-5e21d15481db",
+      "key": "expectedSecondarySetValDosingVolume",
+      "value": ""
     }
   ]
 }

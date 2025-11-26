@@ -26,7 +26,7 @@ $stmt->execute();
 // Seed initial values so GET/UPDATE requests have something to work with
 $conn->query("INSERT INTO heating_set_vals VALUES (26.0, 25.0)");
 $conn->query("INSERT INTO ventilation_set_vals VALUES (27.0, 28.0)");
-$conn->query("INSERT INTO balling_set_vals VALUES (1, 0.5, 0.5, 'Ca'), (2, 0.5, 0.5, 'Mg')");
+$conn->query("INSERT INTO balling_set_vals VALUES (1, 0.5, 0.6, 'Ca'), (2, 0.5, 0.5, 'Mg')");
 $conn->query("INSERT INTO schedule (schedule_type, start_time, stop_time, is_active) VALUES 
 ('balling', '08:00', '20:00', 1), ('refill', '08:00', '20:00', 1), ('ventilation', '08:00', '20:00', 1), ('heating', '00:00', '23:59', 1)");
 $conn->query("INSERT INTO heating_stats VALUES ('2025-11-25', 1.1, 22.0, 64000, 25.5, 65000, 72000)");
