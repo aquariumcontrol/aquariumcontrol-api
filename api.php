@@ -59,8 +59,8 @@ switch ($action) {
             "phValue" => getSignalValue($basePath . 'atlsscntfc-ph'),
             "filteredPhValue" => getSignalValue($basePath . 'atlsscntfc-phfltrd'),
             "conductivity" => getSignalValue($basePath . 'atlsscntfc-conduc'),
-            "filteredConductivity" => getSignalValue($basePath . 'atlsscntfc-conducfltrd'), // Corrected name based on req context
-            "tankLevelSwitchPosition" => getSignalValue($basePath . 'tnklvlsswtch'),
+            "filteredConductivity" => getSignalValue($basePath . 'atlsscntfc-conducfltrd'),
+            "tankLevelSwitchPosition" => getSignalValue($basePath . 'tnklvlsswtch', 'string'),
             "surfaceVentilationStatus" => getSignalValue($basePath . 'srfcvntltn', 'string'),
             "ambientTemperature" => getSignalValue($basePath . 'ambtemp'),
             "ambientHumidity" => getSignalValue($basePath . 'ambhum'),

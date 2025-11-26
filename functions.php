@@ -66,16 +66,30 @@ function sendJson($data, $code = 200) {
     exit();
 }
 
-// Helper to read files safely (Returns dummy data on Mac if file missing)
+// Helper to read files safely (Returns mock data if file is missing)
 function getSignalValue($path, $type = 'float') {
+    // 1. Try to read the real file
     if (file_exists($path)) {
         $val = trim(file_get_contents($path));
         return ($type === 'float') ? (float)$val : $val;
     }
     
-    // MOCK DATA for Development/MacBook
-    if ($type === 'float') return (float)rand(200, 300) / 10; // e.g. 25.5
-    return "MOCK VALUE";
+    // 2. MOCK DATA: Generate a deterministic number from the $path string
+    
+    // Convert the string path into an integer (using checksum)
+    // We use abs() to ensure the result is positive
+    $pathHash = abs(crc32($path));
+    
+    // Use modulo (%) to keep the number within a reasonable size.
+    // % 1000 gives us a number between 0 and 999.
+    // Dividing by 10 turns it into a float (e.g., 45.2)
+    $mockValue = ($pathHash % 1000) / 10; 
+
+    if ($type === 'float') {
+        return (float)$mockValue;
+    }
+    
+    return (string)$mockValue;
 }
 
 // Helper to execute shell scripts safely
