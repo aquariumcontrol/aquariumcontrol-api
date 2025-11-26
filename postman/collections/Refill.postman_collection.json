@@ -2,23 +2,88 @@
   "info": {
     "_postman_id": "79b235dc-566b-44f6-aef9-0f885fde0f69",
     "name": "Refill",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "50234613",
-    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-79b235dc-566b-44f6-aef9-0f885fde0f69?action=share&source=collection_link&creator=50234613"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
       "name": "Load refill log",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "37b30362-4ec9-441f-b1b4-90bfb0097201",
+            "exec": [
+              "pm.test(\"Refill log transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);",
+              "",
+              "    // 4. Assert values",
+              "    var refillLogEntry = jsonData[0];",
+              "    ",
+              "    var expectedLogTimestampLabel = pm.collectionVariables.get(\"expectedLogTimestampLabel\")",
+              "    var expectedLogDurationLabel = pm.collectionVariables.get(\"expectedLogDurationLabel\")",
+              "    var expectedLogVolumeLabel = pm.collectionVariables.get(\"expectedLogVolumeLabel\")",
+              "    var expectedLogErrorCodeLabel = pm.collectionVariables.get(\"expectedLogErrorCodeLabel\")",
+              "",
+              "    pm.expect(refillLogEntry).to.have.property(expectedLogTimestampLabel);",
+              "    pm.expect(refillLogEntry).to.have.property(expectedLogDurationLabel);",
+              "    pm.expect(refillLogEntry).to.have.property(expectedLogVolumeLabel);",
+              "    pm.expect(refillLogEntry).to.have.property(expectedLogErrorCodeLabel);",
+              "",
+              "    var expectedLogTimeValue = pm.collectionVariables.get(\"expectedLogTimeValue\")",
+              "    var expectedLogDurationValue = pm.collectionVariables.get(\"expectedLogDurationValue\")",
+              "    var expectedLogVolumeValue = pm.collectionVariables.get(\"expectedLogVolumeValue\")",
+              "    var expectedLogErrorCodeValue = pm.collectionVariables.get(\"expectedLogErrorCodeValue\")",
+              "",
+              "    // Calculate \"Today's Date\" in YYYY-MM-DD format",
+              "    var today = new Date();",
+              "    var yyyy = today.getFullYear();",
+              "    var mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed",
+              "    var dd = String(today.getDate()).padStart(2, '0');",
+              "    ",
+              "    var expectedLogDateValue = yyyy + '-' + mm + '-' + dd;",
+              "    var expectedLogTimestampValue = expectedLogDateValue + \" \" + expectedLogTimeValue; ",
+              "",
+              "    pm.expect(parseFloat(refillLogEntry[expectedLogTimestampLabel])).to.eql(parseFloat(expectedLogTimestampValue));",
+              "    pm.expect(parseFloat(refillLogEntry[expectedLogDurationLabel])).to.eql(parseFloat(expectedLogDurationValue));",
+              "    pm.expect(parseFloat(refillLogEntry[expectedLogVolumeLabel])).to.eql(parseFloat(expectedLogVolumeValue));",
+              "    pm.expect(parseFloat(refillLogEntry[expectedLogErrorCodeLabel])).to.eql(parseFloat(expectedLogErrorCodeValue));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "6922bb27-9068-4ff4-9402-5693ba14c5df",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "6354e5b8-07f1-46b3-a719-c73ebb0b0c3d",
       "protocolProfileBehavior": {
         "disableBodyPruning": true
       },
       "request": {
         "method": "GET",
-        "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}"
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
         },
         "url": {
           "raw": "{{baseUrl}}?action=load_refill_log&period=7d",
@@ -36,15 +101,13 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "Load refill control state",
       "id": "e0d63c4e-79e5-49f3-85aa-797265bf6532",
       "request": {
         "method": "GET",
-        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=load_refill_state",
           "host": [
@@ -57,8 +120,7 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "Set refill control state",
@@ -68,7 +130,6 @@
       },
       "request": {
         "method": "GET",
-        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n\t\"name\": \"Add your name in the body\"\n}"
@@ -89,8 +150,7 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     }
   ],
   "auth": {
@@ -98,48 +158,61 @@
     "basic": [
       {
         "key": "password",
-        "value": "r00th3r",
+        "value": "password123",
         "type": "string"
       },
       {
         "key": "username",
-        "value": "uwe",
+        "value": "admin",
         "type": "string"
       }
     ]
   },
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "id": "41320301-0d39-48ce-ac6d-c7011668ef6a",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "id": "48d2848b-d918-440a-8132-e5dd6276fe3d",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    }
-  ],
   "variable": [
     {
-      "id": "ce9087b4-a625-4352-9397-bdfc6c96e5db",
+      "id": "a389e96b-ee30-4f28-b283-e08255e9e82c",
       "key": "baseUrl",
-      "value": "",
-      "type": "default"
+      "value": ""
+    },
+    {
+      "id": "2637c77b-123b-4111-ab96-1ea6bedaba45",
+      "key": "expectedLogTimeValue",
+      "value": ""
+    },
+    {
+      "id": "3e436cb4-4af0-4a89-aba1-b08c4f597132",
+      "key": "expectedLogDurationValue",
+      "value": ""
+    },
+    {
+      "id": "cfbe2554-8e8b-4a9e-9188-a26473479943",
+      "key": "expectedLogVolumeValue",
+      "value": ""
+    },
+    {
+      "id": "ba7fd659-3b44-4caf-8c58-7dbe146a06c8",
+      "key": "expectedLogErrorCodeValue",
+      "value": ""
+    },
+    {
+      "id": "d2f87895-7064-4109-b396-5ec776f989f4",
+      "key": "expectedLogTimestampLabel",
+      "value": ""
+    },
+    {
+      "id": "d35cd958-ce5c-4551-bb57-7c0a63cf3181",
+      "key": "expectedLogDurationLabel",
+      "value": ""
+    },
+    {
+      "id": "8a6c64ae-2eb1-4ce5-bee1-787fa5aa0cc6",
+      "key": "expectedLogVolumeLabel",
+      "value": ""
+    },
+    {
+      "id": "a248dc6c-4cbf-417d-8403-6a1959b8d672",
+      "key": "expectedLogErrorCodeLabel",
+      "value": ""
     }
   ]
 }

@@ -2,9 +2,7 @@
   "info": {
     "_postman_id": "8db33861-a643-428c-b4df-d5feac6b3909",
     "name": "Actuator schedule",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "50234613",
-    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-8db33861-a643-428c-b4df-d5feac6b3909?action=share&source=collection_link&creator=50234613"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
@@ -12,7 +10,6 @@
       "id": "38e70691-6d49-46e0-96a0-df7521aa2015",
       "request": {
         "method": "GET",
-        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=load_actuator_schedule",
           "host": [
@@ -25,15 +22,13 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     },
     {
       "name": "Update actuator schedule",
       "id": "912dbe7d-4f2c-4424-b8eb-6f57c6af82cb",
       "request": {
         "method": "POST",
-        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"ballingRangeStartTime\": \"1:11\",\n    \"ballingRangeFinishTime\": \"23:23\",\n    \"ballingRangeIsActive\": 1,\n    \"refillRangeStartTime\": \"2:22\",\n    \"refillRangeFinishTime\": \"22:22\",\n    \"refillRangeIsActive\": 0,\n    \"ventilationRangeStartTime\": \"3:33\",\n    \"ventilationRangeFinishTime\": \"21:21\",\n    \"ventilationRangeIsActive\": 1,\n    \"heatingRangeStartTime\": \"4:44\",\n    \"heatingRangeFinishTime\": \"20:20\",\n    \"heatingRangeIsActive\": 0\n}",
@@ -55,54 +50,27 @@
             }
           ]
         }
-      },
-      "response": []
+      }
     }
   ],
   "auth": {
     "type": "basic",
     "basic": [
       {
-        "key": "password",
-        "value": "r00th3r",
+        "key": "username",
+        "value": "admin",
         "type": "string"
       },
       {
-        "key": "username",
-        "value": "uwe",
+        "key": "password",
+        "value": "parseFloat(",
         "type": "string"
       }
     ]
   },
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "id": "346b680f-1cda-482b-8a45-d7a90b60caa6",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "id": "bbeaf1fd-c0a2-4dbd-b65c-385649bd9e5d",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    }
-  ],
   "variable": [
     {
-      "id": "9f9ae0f5-80a7-4067-bd10-bc3946f98b7e",
+      "id": "3e84f7a2-420c-490b-9caf-a483d50e8bcd",
       "key": "baseUrl",
       "value": ""
     }
