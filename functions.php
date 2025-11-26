@@ -67,6 +67,21 @@ function sendJson($data, $code = 200) {
 }
 
 // Helper to read files safely (Returns mock data if file is missing)
+// The function will generate the following output for mocking:
+//{
+//    "timestamp": "25.6",
+//    "waterTemperature": 83,
+//    "filteredWaterTemperature": 32.4,
+//    "phValue": 99.2,
+//    "filteredPhValue": 16.4,
+//    "conductivity": 11.7,
+//    "filteredConductivity": 49.4,
+//    "tankLevelSwitchPosition": "64.7",
+//    "surfaceVentilationStatus": "66.6",
+//    "ambientTemperature": 25.9,
+//    "ambientHumidity": 67.7,
+//    "heatingStatus": "34.6"
+//}    
 function getSignalValue($path, $type = 'float') {
     // 1. Try to read the real file
     if (file_exists($path)) {
