@@ -5,6 +5,24 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
+        {
+      "name": "Reset database",
+      "id": "65396721-e1c2-43f9-bca9-5d7c59b48c90",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/test_reset_db.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "test_reset_db.php"
+          ]
+        }
+      }
+    },
     {
       "name": "Load refill log",
       "event": [
