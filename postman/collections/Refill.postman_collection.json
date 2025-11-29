@@ -105,6 +105,48 @@
     },
     {
       "name": "Load refill control state",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "7b2fa0cb-9dbe-4c78-a7db-cfc4a8d156a7",
+            "exec": [
+              "pm.test(\"Refill state transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an object",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "",
+              "    // 4. Assert values",
+              "    var refillControlState = jsonData;",
+              "    ",
+              "    var expectedRefillControlStateLabel = pm.collectionVariables.get(\"expectedRefillControlStateLabel\")",
+              "",
+              "    pm.expect(refillControlState).to.have.property(expectedRefillControlStateLabel);",
+              "",
+              "    var expectedRefillControlStateValue = pm.collectionVariables.get(\"expectedRefillControlStateValue\")",
+              "",
+              "    pm.expect(parseFloat(refillControlState[expectedRefillControlStateLabel])).to.eql(parseFloat(expectedRefillControlStateValue));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "9b757d6b-ea7d-41dc-ad75-b0e4198ae8c5",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "e0d63c4e-79e5-49f3-85aa-797265bf6532",
       "request": {
         "method": "GET",
@@ -124,6 +166,52 @@
     },
     {
       "name": "Set refill control state",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "3f7f6dab-e814-4d40-95e5-3527970c7f52",
+            "exec": [
+              "pm.test(\"Refill state update transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an object",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "",
+              "    // 4. Assert values",
+              "    var refillControlStateUpdate = jsonData;",
+              "    ",
+              "    var expectedRefillSetControlStateStatusLabel = pm.collectionVariables.get(\"expectedRefillSetControlStateStatusLabel\")",
+              "    var expectedRefillSetControlStateOutputLabel = pm.collectionVariables.get(\"expectedRefillSetControlStateOutputLabel\")",
+              "",
+              "    pm.expect(refillControlStateUpdate).to.have.property(expectedRefillSetControlStateStatusLabel);",
+              "    pm.expect(refillControlStateUpdate).to.have.property(expectedRefillSetControlStateOutputLabel);",
+              "",
+              "    var expectedRefillSetControlStateStatusValue = pm.collectionVariables.get(\"expectedRefillSetControlStateStatusValue\")",
+              "    var expectedRefillSetControlStateOutputValue = pm.collectionVariables.get(\"expectedRefillSetControlStateOutputValue\")",
+              "",
+              "    pm.expect(parseFloat(refillControlStateUpdate[expectedRefillSetControlStateStatusLabel])).to.eql(parseFloat(expectedRefillSetControlStateStatusValue));",
+              "    pm.expect(parseFloat(refillControlStateUpdate[expectedRefillSetControlStateOutputLabel])).to.eql(parseFloat(expectedRefillSetControlStateOutputValue));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "de773f57-81d9-4402-b560-f79e2ed9c2f6",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "58ba15c4-c75d-455a-a9d7-0d889501f8a0",
       "protocolProfileBehavior": {
         "disableBodyPruning": true
@@ -132,7 +220,12 @@
         "method": "GET",
         "body": {
           "mode": "raw",
-          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}"
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
         },
         "url": {
           "raw": "{{baseUrl}}?action=set_refill_state&command=reset",
@@ -170,48 +263,78 @@
   },
   "variable": [
     {
-      "id": "a389e96b-ee30-4f28-b283-e08255e9e82c",
+      "id": "f116bf06-5da0-40af-adf2-cd28b431eb22",
       "key": "baseUrl",
       "value": ""
     },
     {
-      "id": "2637c77b-123b-4111-ab96-1ea6bedaba45",
+      "id": "4af168eb-7c40-463a-b40f-e604da13a10b",
       "key": "expectedLogTimeValue",
       "value": ""
     },
     {
-      "id": "3e436cb4-4af0-4a89-aba1-b08c4f597132",
+      "id": "9deac99b-6544-49e8-976e-497399c0ba0f",
       "key": "expectedLogDurationValue",
       "value": ""
     },
     {
-      "id": "cfbe2554-8e8b-4a9e-9188-a26473479943",
+      "id": "73d9f9aa-d44f-4f03-b35e-b2ed323cd06e",
       "key": "expectedLogVolumeValue",
       "value": ""
     },
     {
-      "id": "ba7fd659-3b44-4caf-8c58-7dbe146a06c8",
+      "id": "39da9263-05f7-403b-9d32-733e5b052644",
       "key": "expectedLogErrorCodeValue",
       "value": ""
     },
     {
-      "id": "d2f87895-7064-4109-b396-5ec776f989f4",
+      "id": "7a1e2df8-6576-4ed6-9037-60d455665e8f",
       "key": "expectedLogTimestampLabel",
       "value": ""
     },
     {
-      "id": "d35cd958-ce5c-4551-bb57-7c0a63cf3181",
+      "id": "75c6afdd-aaaa-419f-a2a4-d99aba6b6c55",
       "key": "expectedLogDurationLabel",
       "value": ""
     },
     {
-      "id": "8a6c64ae-2eb1-4ce5-bee1-787fa5aa0cc6",
+      "id": "cdacfc75-56dc-43e9-9c87-ad087f254906",
       "key": "expectedLogVolumeLabel",
       "value": ""
     },
     {
-      "id": "a248dc6c-4cbf-417d-8403-6a1959b8d672",
+      "id": "3afa72da-6923-407f-b2dd-e15ebb74f2f9",
       "key": "expectedLogErrorCodeLabel",
+      "value": ""
+    },
+    {
+      "id": "24ba7cc8-7156-46ec-bf82-594bf59d06ac",
+      "key": "expectedRefillControlStateLabel",
+      "value": ""
+    },
+    {
+      "id": "3b8a7816-3a98-48d0-8a7b-b69dbbaece03",
+      "key": "expectedRefillControlStateValue",
+      "value": ""
+    },
+    {
+      "id": "83c3fb79-7899-40e7-9a81-3c0d5e9709c7",
+      "key": "expectedRefillSetControlStateStatusLabel",
+      "value": ""
+    },
+    {
+      "id": "88c1f046-f6fb-456f-ab80-b1970f0791f8",
+      "key": "expectedRefillSetControlStateStatusValue",
+      "value": ""
+    },
+    {
+      "id": "d76ed204-5143-46bd-b8bc-5029f5545ca9",
+      "key": "expectedRefillSetControlStateOutputLabel",
+      "value": ""
+    },
+    {
+      "id": "0d7c5f48-f513-42b5-af6d-f6ae48e72654",
+      "key": "expectedRefillSetControlStateOutputValue",
       "value": ""
     }
   ]
