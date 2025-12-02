@@ -6,6 +6,24 @@
   },
   "item": [
     {
+      "name": "Reset database",
+      "id": "1227ba62-aee1-46b5-8b92-9b969a0d13a9",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/test_reset_db.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "test_reset_db.php"
+          ]
+        }
+      }
+    },
+    {
       "name": "Load overview signals",
       "event": [
         {
@@ -140,127 +158,127 @@
   },
   "variable": [
     {
-      "id": "a5533e89-5e51-432f-a243-a5b595ad6ba6",
+      "id": "dc909c36-8acc-46c0-8f79-27e456fe9e6a",
       "key": "baseUrl",
       "value": ""
     },
     {
-      "id": "fdcc27a1-86ed-498d-a250-fe20006dee8d",
+      "id": "e43de1cd-a3aa-4e78-b503-4a1f57936034",
       "key": "expectedTimestampLabel",
       "value": ""
     },
     {
-      "id": "fc679ea1-85a6-40f5-91ee-b045b9339da8",
+      "id": "23a76c41-1e88-4ab3-91d3-0261cbf469f2",
       "key": "expectedTimestampValue",
       "value": ""
     },
     {
-      "id": "fc879814-4990-4661-8082-88f46baefe9a",
+      "id": "e5e160a8-431b-4f34-913c-07c111c4a02f",
       "key": "expectedWaterTemperatureLabel",
       "value": ""
     },
     {
-      "id": "c5e965d4-e720-4102-b879-1fda302e6ab0",
+      "id": "e1c221db-ffc7-46f6-b054-0ea6377469d5",
       "key": "expectedWaterTemperatureValue",
       "value": ""
     },
     {
-      "id": "78a64cf5-28a3-4e63-838a-aa4aeb9641bf",
+      "id": "42dac181-6913-4bb0-94fc-2215835b2663",
       "key": "expectedFilteredWaterTemperatureLabel",
       "value": ""
     },
     {
-      "id": "4fa3d54d-9b09-4003-8f23-9e9dbc0d0eb5",
+      "id": "e58aa623-fffa-436e-96ca-2dea03977cbd",
       "key": "expectedFilteredWaterTemperatureValue",
       "value": ""
     },
     {
-      "id": "6419b2d3-129e-4eab-8ebd-ffcb6ff2d72b",
+      "id": "1e5827f8-1c14-4702-a88a-f97dcb3dcf4f",
       "key": "expectedPhValueLabel",
       "value": ""
     },
     {
-      "id": "66d297b2-ea13-484f-96a9-53fb0f39a2c2",
+      "id": "4f6ef0cf-63e5-40af-986f-befe2bd92759",
       "key": "expectedPhValueValue",
       "value": ""
     },
     {
-      "id": "286bc26d-d5e0-4ee2-b197-7f36eeeab77b",
+      "id": "e0a12055-3cb6-453b-9c94-35c822a55214",
       "key": "expectedFilteredPhValueLabel",
       "value": ""
     },
     {
-      "id": "66f46359-9fc8-47f0-91e4-0bb3c22957c9",
+      "id": "9e2ae40f-5acb-46f6-bec4-46e5355c3a44",
       "key": "expectedFilteredPhValueValue",
       "value": ""
     },
     {
-      "id": "7265a749-7f42-4a36-aa55-60195f8ec161",
+      "id": "45cd5011-772b-404e-b154-7c01851a417f",
       "key": "expectedConductivityLabel",
       "value": ""
     },
     {
-      "id": "48f01eb4-957a-4132-9b1b-d9e40a0f9cd9",
+      "id": "6fcb9844-268a-4ced-a87b-5472869e7439",
       "key": "expectedConductivityValue",
       "value": ""
     },
     {
-      "id": "6379ed65-f3e6-4278-b051-c681a4b21035",
+      "id": "6d1804d4-ff6f-4886-81c9-75cc53884161",
       "key": "expectedFilteredConductivityLabel",
       "value": ""
     },
     {
-      "id": "7681c00e-eb91-41d3-880c-e920806c4209",
+      "id": "d2ad2a07-6e67-4d27-9e94-536ad065673f",
       "key": "expectedFilteredConductivityValue",
       "value": ""
     },
     {
-      "id": "20359241-0103-4642-94fd-412bd3e77420",
+      "id": "9448871b-f2c5-4a93-94c8-23ff8605315f",
       "key": "expectedTankLevelSwitchPositionLabel",
       "value": ""
     },
     {
-      "id": "fa357aa1-06ce-4cf8-b04c-b93372c28761",
+      "id": "30f28769-412d-4280-8dbf-0db06e31d26e",
       "key": "expectedTankLevelSwitchPositionValue",
       "value": ""
     },
     {
-      "id": "c93c23ff-7984-404c-820e-a865fcef5211",
+      "id": "55bfebfb-f5a9-4f3d-9b34-b111a1ae8e6c",
       "key": "expectedSurfaceVentilationStatusLabel",
       "value": ""
     },
     {
-      "id": "b408f170-383f-46e2-b704-28ecec44f9ae",
+      "id": "8ad5452d-2366-4ce9-82a4-f92e4f4392d5",
       "key": "expectedSurfaceVentilationStatusValue",
       "value": ""
     },
     {
-      "id": "cb3e8710-a788-457b-a749-5b49c3521ba9",
+      "id": "43d8ed7b-8b7e-4c7e-a0dc-21fd291e33d7",
       "key": "expectedAmbientTemperatureLabel",
       "value": ""
     },
     {
-      "id": "6e6464f8-0070-426a-818b-af85f5ca2d00",
+      "id": "59a1221e-31f7-47e0-84fb-66f9950418fb",
       "key": "expectedAmbientTemperatureValue",
       "value": ""
     },
     {
-      "id": "eab3e398-e010-4c5c-87fc-d15d9fc42bf5",
+      "id": "cf14bb6c-d229-4b33-8e70-cf6da73cde53",
       "key": "expectedAmbientHumidityLabel",
       "value": ""
     },
     {
-      "id": "ce855e3d-86c3-41e8-9a3d-fd004bc8a83d",
+      "id": "25819269-9664-421f-a3c8-0b0deb4ea2f2",
       "key": "expectedAmbientHumidityValue",
       "value": ""
     },
     {
-      "id": "148cfe3a-02c8-4794-b03a-4dfd3540e138",
+      "id": "1eb7f43b-8da8-4771-b52c-5a9ebe1df90b",
       "key": "expectedHeatingStatusLabel",
       "value": ""
     },
     {
-      "id": "6c9b6c10-ed83-4743-951e-bfe49adbc38d",
+      "id": "73f578fa-2d48-425f-a4f2-3b5bd2b3dbf5",
       "key": "expectedHeatingStatusValue",
       "value": ""
     }
