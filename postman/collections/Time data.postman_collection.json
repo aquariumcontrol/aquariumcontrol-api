@@ -5,8 +5,135 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
+        {
+      "name": "Reset database",
+      "id": "d9e43342-75dc-4171-8b96-0de4c137f2a0",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/test_reset_db.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "test_reset_db.php"
+          ]
+        }
+      }
+    },
     {
       "name": "Load time data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "7f27acfd-1675-4687-9a87-6253b974025f",
+            "exec": [
+              "pm.test(\"Time data transmitted.\", function () {",
+              "    // 1. Check status code",
+              "    pm.response.to.have.status(200);",
+              "",
+              "    // 2. Parse JSON",
+              "    var jsonData = pm.response.json();",
+              "",
+              "    // 3. Assert structure: It should be an array with exactly 1 object",
+              "    pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);",
+              "",
+              "    // 4. Assert values",
+              "    var data = jsonData[0];",
+              "    ",
+              "    var expectedTimestampLabel = pm.collectionVariables.get(\"expectedTimestampLabel\")",
+              "    var expectedWaterTemperatureLabel = pm.collectionVariables.get(\"expectedWaterTemperatureLabel\")",
+              "    var expectedWaterTemperatureFilteredLabel = pm.collectionVariables.get(\"expectedWaterTemperatureFilteredLabel\")",
+              "    var expectedPhValueLabel = pm.collectionVariables.get(\"expectedPhValueLabel\")",
+              "    var expectedPhValueFilteredLabel = pm.collectionVariables.get(\"expectedPhValueFilteredLabel\")",
+              "    var expectedConductivityLabel = pm.collectionVariables.get(\"expectedConductivityLabel\")",
+              "    var expectedConductivityFilteredLabel = pm.collectionVariables.get(\"expectedConductivityFilteredLabel\")",
+              "    var expectedRefillInProgressLabel = pm.collectionVariables.get(\"expectedRefillInProgressLabel\")",
+              "    var expectedTankLevelSwitchPositionLabel = pm.collectionVariables.get(\"expectedTankLevelSwitchPositionLabel\")",
+              "    var expectedTankLevelSwitchInvalidLabel = pm.collectionVariables.get(\"expectedTankLevelSwitchInvalidLabel\")",
+              "    var expectedTankLevelSwitchPositionStabilizedLabel = pm.collectionVariables.get(\"expectedTankLevelSwitchPositionStabilizedLabel\")",
+              "    var expectedSurfaceVentilationStatusLabel = pm.collectionVariables.get(\"expectedSurfaceVentilationStatusLabel\")",
+              "    var expectedAmbientTemperatureLabel = pm.collectionVariables.get(\"expectedAmbientTemperatureLabel\")",
+              "    var expectedAmbientHumidityLabel = pm.collectionVariables.get(\"expectedAmbientHumidityLabel\")",
+              "    var expectedheaterStatusLabel = pm.collectionVariables.get(\"expectedHeaterStatusLabel\")",
+              "",
+              "    pm.expect(data).to.have.property(expectedTimestampLabel);",
+              "    pm.expect(data).to.have.property(expectedWaterTemperatureLabel);",
+              "    pm.expect(data).to.have.property(expectedWaterTemperatureFilteredLabel);",
+              "    pm.expect(data).to.have.property(expectedPhValueLabel);",
+              "    pm.expect(data).to.have.property(expectedPhValueFilteredLabel);",
+              "    pm.expect(data).to.have.property(expectedConductivityLabel);",
+              "    pm.expect(data).to.have.property(expectedConductivityFilteredLabel);",
+              "    pm.expect(data).to.have.property(expectedRefillInProgressLabel);",
+              "    pm.expect(data).to.have.property(expectedTankLevelSwitchPositionLabel);",
+              "    pm.expect(data).to.have.property(expectedTankLevelSwitchInvalidLabel);",
+              "    pm.expect(data).to.have.property(expectedTankLevelSwitchPositionStabilizedLabel);",
+              "    pm.expect(data).to.have.property(expectedSurfaceVentilationStatusLabel);",
+              "    pm.expect(data).to.have.property(expectedAmbientTemperatureLabel);",
+              "    pm.expect(data).to.have.property(expectedAmbientHumidityLabel);",
+              "    pm.expect(data).to.have.property(expectedheaterStatusLabel);",
+              "",
+              "    var expectedTimestampValue = pm.collectionVariables.get(\"expectedTimestampValue\")",
+              "    var expectedWaterTemperatureValue = pm.collectionVariables.get(\"expectedWaterTemperatureValue\")",
+              "    var expectedWaterTemperatureFilteredValue = pm.collectionVariables.get(\"expectedWaterTemperatureFilteredValue\")",
+              "    var expectedPhValueValue = pm.collectionVariables.get(\"expectedPhValueValue\")",
+              "    var expectedPhValueFilteredValue = pm.collectionVariables.get(\"expectedPhValueFilteredValue\")",
+              "    var expectedConductivityValue = pm.collectionVariables.get(\"expectedConductivityValue\")",
+              "    var expectedConductivityFilteredValue = pm.collectionVariables.get(\"expectedConductivityFilteredValue\")",
+              "    var expectedRefillInProgressValue = pm.collectionVariables.get(\"expectedRefillInProgressValue\")",
+              "    var expectedTankLevelSwitchPositionValue = pm.collectionVariables.get(\"expectedTankLevelSwitchPositionValue\")",
+              "    var expectedTankLevelSwitchInvalidValue = pm.collectionVariables.get(\"expectedTankLevelSwitchInvalidValue\")",
+              "    var expectedTankLevelSwitchPositionStabilizedValue = pm.collectionVariables.get(\"expectedTankLevelSwitchPositionStabilizedValue\")",
+              "    var expectedSurfaceVentilationStatusValue = pm.collectionVariables.get(\"expectedSurfaceVentilationStatusValue\")",
+              "    var expectedAmbientTemperatureValue = pm.collectionVariables.get(\"expectedAmbientTemperatureValue\")",
+              "    var expectedAmbientHumidityValue = pm.collectionVariables.get(\"expectedAmbientHumidityValue\")",
+              "    var expectedheaterStatusValue = pm.collectionVariables.get(\"expectedHeaterStatusValue\")",
+              "",
+              "    var expectedTimeValue = pm.collectionVariables.get(\"expectedTimeValue\")",
+              "",
+              "    // Calculate \"Today's Date\" in YYYY-MM-DD format",
+              "    var today = new Date();",
+              "    var yyyy = today.getFullYear();",
+              "    var mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed",
+              "    var dd = String(today.getDate()).padStart(2, '0');",
+              "    ",
+              "    var expectedDateValue = yyyy + '-' + mm + '-' + dd;",
+              "    var expectedTimestampValue = expectedDateValue + \" \" + expectedTimeValue; ",
+              "",
+              "    pm.expect(parseFloat(data[expectedTimestampLabel])).to.eql(parseFloat(expectedTimestampValue));",
+              "    pm.expect(parseFloat(data[expectedWaterTemperatureLabel])).to.eql(parseFloat(expectedWaterTemperatureValue));",
+              "    pm.expect(parseFloat(data[expectedWaterTemperatureFilteredLabel])).to.eql(parseFloat(expectedWaterTemperatureFilteredValue));",
+              "    pm.expect(parseFloat(data[expectedPhValueLabel])).to.eql(parseFloat(expectedPhValueValue));",
+              "    pm.expect(parseFloat(data[expectedPhValueFilteredLabel])).to.eql(parseFloat(expectedPhValueFilteredValue));",
+              "    pm.expect(parseFloat(data[expectedConductivityLabel])).to.eql(parseFloat(expectedConductivityValue));",
+              "    pm.expect(parseFloat(data[expectedConductivityFilteredLabel])).to.eql(parseFloat(expectedConductivityFilteredValue));  ",
+              "    pm.expect(parseInt(data[expectedRefillInProgressLabel])).to.eql(parseInt(expectedRefillInProgressValue));",
+              "    pm.expect(parseInt(data[expectedTankLevelSwitchPositionLabel])).to.eql(parseInt(expectedTankLevelSwitchPositionValue));",
+              "    pm.expect(parseInt(data[expectedTankLevelSwitchInvalidLabel])).to.eql(parseInt(expectedTankLevelSwitchInvalidValue));",
+              "    pm.expect(parseInt(data[expectedTankLevelSwitchPositionStabilizedLabel])).to.eql(parseInt(expectedTankLevelSwitchPositionStabilizedValue));",
+              "    pm.expect(parseInt(data[expectedSurfaceVentilationStatusLabel])).to.eql(parseInt(expectedSurfaceVentilationStatusValue));",
+              "    pm.expect(parseFloat(data[expectedAmbientTemperatureLabel])).to.eql(parseFloat(expectedAmbientTemperatureValue));",
+              "    pm.expect(parseFloat(data[expectedAmbientHumidityLabel])).to.eql(parseFloat(expectedAmbientHumidityValue));",
+              "    pm.expect(parseInt(data[expectedheaterStatusLabel])).to.eql(parseFloat(expectedheaterStatusValue));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "30706e6d-f8b4-4d67-a454-a82bd2d3651d",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
       "id": "76004759-fa53-4313-ab18-b43b51da8458",
       "request": {
         "method": "GET",
@@ -30,7 +157,7 @@
     "basic": [
       {
         "key": "password",
-        "value": "parseFloat(",
+        "value": "password123",
         "type": "string"
       },
       {
@@ -42,8 +169,158 @@
   },
   "variable": [
     {
-      "id": "2b5098ef-44f5-4a18-a8be-0e4f6f29cee5",
+      "id": "4d8a9f8b-f976-44d7-ae00-183aa8b6b976",
       "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "id": "f15d990c-74f3-41b2-8506-edacb430b921",
+      "key": "expectedTimeValue",
+      "value": ""
+    },
+    {
+      "id": "b20e5cc0-1a01-4b32-aa8e-d8f6e337184b",
+      "key": "expectedTimestampLabel",
+      "value": ""
+    },
+    {
+      "id": "6bdd0909-2ddc-4788-af6a-c141e450158e",
+      "key": "expectedWaterTemperatureLabel",
+      "value": ""
+    },
+    {
+      "id": "abacb7a8-6eb7-4839-b37f-7d1e5980e4d8",
+      "key": "expectedWaterTemperatureFilteredLabel",
+      "value": ""
+    },
+    {
+      "id": "afaaf5ac-34a6-494c-856a-726b95a4dbf6",
+      "key": "expectedPhValueLabel",
+      "value": ""
+    },
+    {
+      "id": "8d469099-c118-4b0f-9f8d-ef0f3ccdb383",
+      "key": "expectedPhValueFilteredLabel",
+      "value": ""
+    },
+    {
+      "id": "f73680a0-7ba0-456b-bd2c-b1f93f3fef33",
+      "key": "expectedConductivityLabel",
+      "value": ""
+    },
+    {
+      "id": "89b8affa-e3b2-43d2-b50c-3449adc10a78",
+      "key": "expectedConductivityFilteredLabel",
+      "value": ""
+    },
+    {
+      "id": "bd0a9401-c4d6-4e4e-82c5-6aa0c35d3b24",
+      "key": "expectedRefillInProgressLabel",
+      "value": ""
+    },
+    {
+      "id": "750a241e-3613-4f85-9f25-72b3cc29a7a9",
+      "key": "expectedTankLevelSwitchPositionLabel",
+      "value": ""
+    },
+    {
+      "id": "4ac75052-8b98-4e59-a2aa-8c971e76915b",
+      "key": "expectedTankLevelSwitchInvalidLabel",
+      "value": ""
+    },
+    {
+      "id": "351bf436-5024-4248-9cf4-05f5862ac7a6",
+      "key": "expectedTankLevelSwitchPositionStabilizedLabel",
+      "value": ""
+    },
+    {
+      "id": "609761fa-0316-411e-a931-2ab535c6a75d",
+      "key": "expectedSurfaceVentilationStatusLabel",
+      "value": ""
+    },
+    {
+      "id": "1e99f630-63e2-4e2f-be92-1cfc3adbc7d9",
+      "key": "expectedAmbientTemperatureLabel",
+      "value": ""
+    },
+    {
+      "id": "d4c8b2c6-ecc0-4380-b37b-9f808a79d8f4",
+      "key": "expectedAmbientHumidityLabel",
+      "value": ""
+    },
+    {
+      "id": "6fac501d-35c0-4491-a18b-a1d23413f093",
+      "key": "expectedHeaterStatusLabel",
+      "value": ""
+    },
+    {
+      "id": "56be08ca-73ea-4c00-a5c3-e32e89a9e8db",
+      "key": "expectedWaterTemperatureValue",
+      "value": ""
+    },
+    {
+      "id": "aa29bb9b-f4f7-485a-b526-fdeaaecee642",
+      "key": "expectedWaterTemperatureFilteredValue",
+      "value": ""
+    },
+    {
+      "id": "6d3182ac-f654-4b41-9106-e5f16e464237",
+      "key": "expectedPhValueValue",
+      "value": ""
+    },
+    {
+      "id": "ef52e79f-c74b-4009-ab6d-420d0f03b22c",
+      "key": "expectedPhValueFilteredValue",
+      "value": ""
+    },
+    {
+      "id": "659fb4a2-9915-4cf9-9ad8-94de9d2ecfea",
+      "key": "expectedConductivityValue",
+      "value": ""
+    },
+    {
+      "id": "735404b3-bcb0-4369-8ecd-6d05bde77fde",
+      "key": "expectedConductivityFilteredValue",
+      "value": ""
+    },
+    {
+      "id": "f3d379e9-e75f-470e-b45f-32802b082463",
+      "key": "expectedRefillInProgressValue",
+      "value": ""
+    },
+    {
+      "id": "ea650a73-ec37-404a-bd74-b92edb6bb40a",
+      "key": "expectedTankLevelSwitchPositionValue",
+      "value": ""
+    },
+    {
+      "id": "3cb43592-28a6-4bf1-8b58-a2d8d7b826e3",
+      "key": "expectedTankLevelSwitchInvalidValue",
+      "value": ""
+    },
+    {
+      "id": "b857f54d-7a39-4c53-8858-2188fd31ee60",
+      "key": "expectedTankLevelSwitchPositionStabilizedValue",
+      "value": ""
+    },
+    {
+      "id": "4309e104-85bc-4941-857f-3d4e5e085625",
+      "key": "expectedSurfaceVentilationStatusValue",
+      "value": ""
+    },
+    {
+      "id": "9dbf6c6c-b935-4ae7-aa39-daba072bcf8f",
+      "key": "expectedAmbientTemperatureValue",
+      "value": ""
+    },
+    {
+      "id": "5de06f17-a52c-4e78-b357-c6e8cad132f5",
+      "key": "expectedAmbientHumidityValue",
+      "value": ""
+    },
+    {
+      "id": "78e0c02b-01af-4a03-b21e-ac7c32c55e17",
+      "key": "expectedHeaterStatusValue",
       "value": ""
     }
   ]
