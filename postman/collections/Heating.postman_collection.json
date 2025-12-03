@@ -2,9 +2,7 @@
   "info": {
     "_postman_id": "d7cff8f1-3579-4f59-bb54-a3bae780b20c",
     "name": "Heating",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "50234613",
-    "_collection_link": "https://uwe-martin-3721262.postman.co/workspace/a1daabe8-0fad-4864-8b5e-481e0d1ff7e8/collection/50234613-d7cff8f1-3579-4f59-bb54-a3bae780b20c?action=share&source=collection_link&creator=50234613"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
@@ -15,22 +13,38 @@
           "script": {
             "id": "92de25e7-fd83-46fa-93c5-964a245d1513",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Database Reset Successful\", function () {",
               "    pm.response.to.have.status(200);",
               "    var jsonData = pm.response.json();",
               "    pm.expect(jsonData.status).to.eql(\"reset_complete\");",
               "});"
             ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "56102850-6eb1-4449-b207-62c5da18ae86",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
           }
         }
       ],
       "id": "7873c2bb-e56c-4cfe-abed-8151b7bd00ab",
       "request": {
         "method": "GET",
-        "header": [],
         "url": {
           "raw": "http://localhost:8080/test_reset_db.php",
           "protocol": "http",
@@ -43,8 +57,7 @@
           ]
         },
         "description": "This request is preparing the database for testing:\n\n- truncate the heating_set_vals table\n    \n- add set values 26.0 and 25.0"
-      },
-      "response": []
+      }
     },
     {
       "name": "Initial Load heating set values",
@@ -54,6 +67,15 @@
           "script": {
             "id": "71d5411f-5502-4a6f-b45b-b8f60c5d0f90",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Initial Heating Set Values Correct\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -77,9 +99,17 @@
               "    pm.expect(parseFloat(settings.heatingSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
               "});"
             ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "37468935-c708-4d7a-aa6c-d5e4e3789f78",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
           }
         }
       ],
@@ -89,7 +119,6 @@
       },
       "request": {
         "method": "GET",
-        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"heatingSwitchOnTemp\": {{initialHeatingSwitchOnTemp}},\n    \"heatingSwitchOffTemp\": {{initialHeatingSwitchOffTemp}}\n}",
@@ -112,8 +141,7 @@
           ]
         },
         "description": "This requests loads two floating point values from the database representing the lower and upper target values for the heating control."
-      },
-      "response": []
+      }
     },
     {
       "name": "Update heating set values",
@@ -123,6 +151,15 @@
           "script": {
             "id": "7d583f30-88e3-4e81-afed-152e5d42c163",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Update Request Accepted\", function () {",
               "    // 1. Check HTTP 200 OK",
               "    pm.response.to.have.status(200);",
@@ -135,16 +172,23 @@
               "    pm.expect(jsonData.status).to.eql(\"success\");",
               "});"
             ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "ff5c5172-eeaf-4e72-a69d-814db57b9f60",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
           }
         }
       ],
       "id": "5553b8c3-aafe-42d1-bf50-e59e27009f00",
       "request": {
         "method": "POST",
-        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"heatingSwitchOnTemp\": 24.45,\n    \"heatingSwitchOffTemp\": 28.3\n}",
@@ -167,8 +211,7 @@
           ]
         },
         "description": "This requests modifies the low and upper target values for the heating control."
-      },
-      "response": []
+      }
     },
     {
       "name": "Secondary Load heating set values",
@@ -178,6 +221,15 @@
           "script": {
             "id": "71d5411f-5502-4a6f-b45b-b8f60c5d0f90",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Secondary Heating Set Values Correct\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -201,9 +253,17 @@
               "    pm.expect(parseFloat(settings.heatingSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
               "});"
             ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c81b0079-0c34-41a6-8e50-ec6467c50de9",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
           }
         }
       ],
@@ -213,7 +273,6 @@
       },
       "request": {
         "method": "GET",
-        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"heatingSwitchOnTemp\": {{secondaryHeatingSwitchOnTemp}},\n    \"heatingSwitchOffTemp\": {{secondaryHeatingSwitchOffTemp}}\n}",
@@ -236,8 +295,7 @@
           ]
         },
         "description": "This requests loads two floating point values from the database representing the lower and upper target values for the heating control."
-      },
-      "response": []
+      }
     },
     {
       "name": "Load heating statistics",
@@ -247,6 +305,15 @@
           "script": {
             "id": "ee490df7-dc04-40b9-8ddb-5ae6a94c87fb",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Heating Statistics Correct\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -273,16 +340,23 @@
               "    pm.expect(parseFloat(settings.heatingControlRuntime)).to.eql(72000);",
               "});"
             ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "9b313437-a08c-48f6-8775-7f1395fd6baf",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript"
           }
         }
       ],
       "id": "ed55ebc7-4075-4da9-a04c-6346dd2d1877",
       "request": {
         "method": "GET",
-        "header": [],
         "url": {
           "raw": "{{baseURL}}?action=load_heating_stats",
           "host": [
@@ -296,8 +370,7 @@
           ]
         },
         "description": "This request loads the statistical data of the heating control."
-      },
-      "response": []
+      }
     }
   ],
   "auth": {
@@ -315,55 +388,29 @@
       }
     ]
   },
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "id": "9c349395-bffd-4cd2-947a-ccdc883de4be",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "id": "bd650d2a-8ced-4fbb-ba8e-ff84875b5604",
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    }
-  ],
   "variable": [
     {
-      "id": "3ecc4560-7965-4f4f-a20c-e088246ed7c3",
+      "id": "39becd91-afb9-454f-b6b0-f8c97fa421f9",
       "key": "baseURL",
       "value": ""
     },
     {
-      "id": "1aaf7f96-f9fc-4e46-9e3e-c8b721756e3b",
+      "id": "2b1768fb-c334-4bf4-af3e-0a5deea84c5f",
       "key": "secondaryHeatingSwitchOnTemp",
       "value": ""
     },
     {
-      "id": "f949d00c-5f11-4c89-9599-ce7d70561b2d",
+      "id": "579732da-5d28-471a-9402-550c91485731",
       "key": "secondaryHeatingSwitchOffTemp",
       "value": ""
     },
     {
-      "id": "8b15a4cf-f962-4abd-8e54-daf7ac00fd87",
+      "id": "9caa4e75-90a9-4cec-90d2-c3d73fe8e538",
       "key": "initialHeatingSwitchOnTemp",
       "value": ""
     },
     {
-      "id": "366eafb5-def3-4c1e-acb3-2c836952ad1c",
+      "id": "b2104a9a-3643-479e-8298-086dd4484059",
       "key": "initialHeatingSwitchOffTemp",
       "value": ""
     }

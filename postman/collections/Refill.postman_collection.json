@@ -5,7 +5,7 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
-        {
+    {
       "name": "Reset database",
       "id": "65396721-e1c2-43f9-bca9-5d7c59b48c90",
       "request": {
@@ -31,6 +31,15 @@
           "script": {
             "id": "37b30362-4ec9-441f-b1b4-90bfb0097201",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Refill log transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -129,6 +138,15 @@
           "script": {
             "id": "7b2fa0cb-9dbe-4c78-a7db-cfc4a8d156a7",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Refill state transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -190,6 +208,15 @@
           "script": {
             "id": "3f7f6dab-e814-4d40-95e5-3527970c7f52",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Refill state update transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -281,77 +308,77 @@
   },
   "variable": [
     {
-      "id": "f116bf06-5da0-40af-adf2-cd28b431eb22",
+      "id": "bfb4295d-956f-4067-9a65-7a9198118e4d",
       "key": "baseUrl",
       "value": ""
     },
     {
-      "id": "4af168eb-7c40-463a-b40f-e604da13a10b",
+      "id": "595e0fe7-cddf-4b7c-9e55-be174766b466",
       "key": "expectedLogTimeValue",
       "value": ""
     },
     {
-      "id": "9deac99b-6544-49e8-976e-497399c0ba0f",
+      "id": "ff1fe6be-368b-4c90-8893-783857c7c055",
       "key": "expectedLogDurationValue",
       "value": ""
     },
     {
-      "id": "73d9f9aa-d44f-4f03-b35e-b2ed323cd06e",
+      "id": "0a3db84d-6f3f-44b7-b071-5b7c51efb46f",
       "key": "expectedLogVolumeValue",
       "value": ""
     },
     {
-      "id": "39da9263-05f7-403b-9d32-733e5b052644",
+      "id": "a9116802-7f3e-4373-877a-1afae089dd34",
       "key": "expectedLogErrorCodeValue",
       "value": ""
     },
     {
-      "id": "7a1e2df8-6576-4ed6-9037-60d455665e8f",
+      "id": "94491309-7cca-4c60-8e2e-1f5ac0a7f985",
       "key": "expectedLogTimestampLabel",
       "value": ""
     },
     {
-      "id": "75c6afdd-aaaa-419f-a2a4-d99aba6b6c55",
+      "id": "98c2ca7b-a501-4881-bd3c-35069b564caa",
       "key": "expectedLogDurationLabel",
       "value": ""
     },
     {
-      "id": "cdacfc75-56dc-43e9-9c87-ad087f254906",
+      "id": "f34b5c6b-bcb4-468f-916e-3ed43db5b450",
       "key": "expectedLogVolumeLabel",
       "value": ""
     },
     {
-      "id": "3afa72da-6923-407f-b2dd-e15ebb74f2f9",
+      "id": "9a91ff87-97e3-4f0b-9f9f-08579350dc10",
       "key": "expectedLogErrorCodeLabel",
       "value": ""
     },
     {
-      "id": "24ba7cc8-7156-46ec-bf82-594bf59d06ac",
+      "id": "0ef96be7-5559-4b5b-b9ca-27fc648cd28b",
       "key": "expectedRefillControlStateLabel",
       "value": ""
     },
     {
-      "id": "3b8a7816-3a98-48d0-8a7b-b69dbbaece03",
+      "id": "5d38533a-ed4e-4c2d-a5dd-c73a3d4303a3",
       "key": "expectedRefillControlStateValue",
       "value": ""
     },
     {
-      "id": "83c3fb79-7899-40e7-9a81-3c0d5e9709c7",
+      "id": "4f477263-09d3-4247-ab32-a30fcd1dfff2",
       "key": "expectedRefillSetControlStateStatusLabel",
       "value": ""
     },
     {
-      "id": "88c1f046-f6fb-456f-ab80-b1970f0791f8",
+      "id": "9a1d4afc-f5d0-4c96-9fc2-ff02be4fb315",
       "key": "expectedRefillSetControlStateStatusValue",
       "value": ""
     },
     {
-      "id": "d76ed204-5143-46bd-b8bc-5029f5545ca9",
+      "id": "699fa7dd-30bf-4758-9168-299116649975",
       "key": "expectedRefillSetControlStateOutputLabel",
       "value": ""
     },
     {
-      "id": "0d7c5f48-f513-42b5-af6d-f6ae48e72654",
+      "id": "4b74fae9-266c-4b05-954a-2708b51197ca",
       "key": "expectedRefillSetControlStateOutputValue",
       "value": ""
     }

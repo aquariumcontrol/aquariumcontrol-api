@@ -31,6 +31,15 @@
           "script": {
             "id": "9fa24f9f-cd56-4eaa-93fe-b58d67b1db9f",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Balling log transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -112,6 +121,15 @@
           "script": {
             "id": "df7445fb-7527-42e5-b143-8df4a189188a",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Balling set values transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -177,6 +195,15 @@
           "script": {
             "id": "e8d64046-b748-4b12-adb6-646c9e291362",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Balling set values updated.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -250,6 +277,15 @@
           "script": {
             "id": "df7445fb-7527-42e5-b143-8df4a189188a",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Balling set values transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -325,57 +361,57 @@
   },
   "variable": [
     {
-      "id": "423f2769-763b-4916-a916-d94314d43e36",
+      "id": "d499bf45-faa1-42c3-a5ee-4ee7a5fea1be",
       "key": "baseUrl",
       "value": ""
     },
     {
-      "id": "93b27a2b-3d26-441a-89d0-657cc9154cda",
+      "id": "b25e869e-6f8e-4cb5-a20a-20fc1e0ba731",
       "key": "expectedLogTime",
       "value": ""
     },
     {
-      "id": "c9f6ccf3-e66e-4022-b10a-5f482b7d1b8e",
+      "id": "eeef572d-ab97-477c-afa3-45b5f23bd4ee",
       "key": "expectedLogPumpId",
       "value": ""
     },
     {
-      "id": "70b19fda-df3b-4c19-98d3-0e7bc1f2a1b1",
+      "id": "5a5e0e92-fcb7-451c-8e22-29ba09f93902",
       "key": "expectedLogDosingVolume",
       "value": ""
     },
     {
-      "id": "e1c72ab5-4bf3-4de6-a1a5-6b44a6faad7d",
+      "id": "72e54887-6e60-4588-8769-52fd3c7d8021",
       "key": "expectedLogLabel",
       "value": ""
     },
     {
-      "id": "d995f043-d921-487a-8397-aa0581f0c384",
+      "id": "1291b639-c7c8-4bea-a7dd-e74b3667e0f6",
       "key": "expectedSetValPumpId",
       "value": ""
     },
     {
-      "id": "2dd9b57b-45a9-4d92-adc1-a3156805de3c",
+      "id": "277249b5-fe5f-40b7-9c40-00934109acf7",
       "key": "expectedInitialSetValDosingVolume",
       "value": ""
     },
     {
-      "id": "4e862ddf-47eb-439d-8f02-0c59d39bcbab",
+      "id": "e3a8ea51-5b21-40d4-9cf6-e1c04d454a49",
       "key": "expectedSetValLabel",
       "value": ""
     },
     {
-      "id": "7f470f6e-b5c1-4b7f-838e-89d5ff195b9e",
+      "id": "63e54428-23b1-429c-b985-7d3d8a3c8e70",
       "key": "ballingSetValueUpdateResponseValue",
       "value": ""
     },
     {
-      "id": "d74f79f0-a83f-4325-bcc7-cff523a830c5",
+      "id": "4e801441-bbcd-4be3-afee-08da6e1c1ccb",
       "key": "ballingSetValueUpdateResponseLabel",
       "value": ""
     },
     {
-      "id": "4ab97b0f-66d0-4a86-bc2e-9838d9f99028",
+      "id": "2a96b535-c199-4466-a4fc-fd7c3a3b79c1",
       "key": "expectedSecondarySetValDosingVolume",
       "value": ""
     }

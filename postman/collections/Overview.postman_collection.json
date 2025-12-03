@@ -31,6 +31,15 @@
           "script": {
             "id": "8ecb4b7d-1b02-4655-8343-a9b2ea753088",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Overview data transmitted.\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -158,127 +167,127 @@
   },
   "variable": [
     {
-      "id": "dc909c36-8acc-46c0-8f79-27e456fe9e6a",
+      "id": "afa2063c-bd56-4802-8469-aba69b50aa2b",
       "key": "baseUrl",
       "value": ""
     },
     {
-      "id": "e43de1cd-a3aa-4e78-b503-4a1f57936034",
+      "id": "2813118c-7f74-4a59-805a-fb3cde1f5b3b",
       "key": "expectedTimestampLabel",
       "value": ""
     },
     {
-      "id": "23a76c41-1e88-4ab3-91d3-0261cbf469f2",
+      "id": "13b6ffa4-5baf-4aac-a9ce-2852759c5817",
       "key": "expectedTimestampValue",
       "value": ""
     },
     {
-      "id": "e5e160a8-431b-4f34-913c-07c111c4a02f",
+      "id": "d7de4dda-02d8-4e27-b191-dbd5d3d3a04a",
       "key": "expectedWaterTemperatureLabel",
       "value": ""
     },
     {
-      "id": "e1c221db-ffc7-46f6-b054-0ea6377469d5",
+      "id": "35f67f1a-7f71-4ab2-8c12-19cf8446567e",
       "key": "expectedWaterTemperatureValue",
       "value": ""
     },
     {
-      "id": "42dac181-6913-4bb0-94fc-2215835b2663",
+      "id": "4b6c3f0a-5c08-47b4-91ef-c60ccbd02ad6",
       "key": "expectedFilteredWaterTemperatureLabel",
       "value": ""
     },
     {
-      "id": "e58aa623-fffa-436e-96ca-2dea03977cbd",
+      "id": "d8462de0-646a-4380-ab02-b6bf042ab6d2",
       "key": "expectedFilteredWaterTemperatureValue",
       "value": ""
     },
     {
-      "id": "1e5827f8-1c14-4702-a88a-f97dcb3dcf4f",
+      "id": "0778c717-7698-4030-8c9c-a96bc3087554",
       "key": "expectedPhValueLabel",
       "value": ""
     },
     {
-      "id": "4f6ef0cf-63e5-40af-986f-befe2bd92759",
+      "id": "b434aec2-76c9-4121-ada8-4bcc38446896",
       "key": "expectedPhValueValue",
       "value": ""
     },
     {
-      "id": "e0a12055-3cb6-453b-9c94-35c822a55214",
+      "id": "0ad68eda-f919-4576-aa92-bb44f4dd73b2",
       "key": "expectedFilteredPhValueLabel",
       "value": ""
     },
     {
-      "id": "9e2ae40f-5acb-46f6-bec4-46e5355c3a44",
+      "id": "c97a132f-5f40-42b9-87f9-6a63c83feabc",
       "key": "expectedFilteredPhValueValue",
       "value": ""
     },
     {
-      "id": "45cd5011-772b-404e-b154-7c01851a417f",
+      "id": "5aff5f40-d8b4-4273-9f3c-74f09c683507",
       "key": "expectedConductivityLabel",
       "value": ""
     },
     {
-      "id": "6fcb9844-268a-4ced-a87b-5472869e7439",
+      "id": "9799fe93-89ea-4e6d-b948-c2a39df1053f",
       "key": "expectedConductivityValue",
       "value": ""
     },
     {
-      "id": "6d1804d4-ff6f-4886-81c9-75cc53884161",
+      "id": "6991b99c-7716-42d4-a9de-06b4aadd9bbb",
       "key": "expectedFilteredConductivityLabel",
       "value": ""
     },
     {
-      "id": "d2ad2a07-6e67-4d27-9e94-536ad065673f",
+      "id": "487969a4-bf40-4594-bccf-100534b739a6",
       "key": "expectedFilteredConductivityValue",
       "value": ""
     },
     {
-      "id": "9448871b-f2c5-4a93-94c8-23ff8605315f",
+      "id": "1d24bbb7-0620-4e8e-a327-8c2b2ee4c617",
       "key": "expectedTankLevelSwitchPositionLabel",
       "value": ""
     },
     {
-      "id": "30f28769-412d-4280-8dbf-0db06e31d26e",
+      "id": "238edf5a-6de6-496c-9458-add6092b3440",
       "key": "expectedTankLevelSwitchPositionValue",
       "value": ""
     },
     {
-      "id": "55bfebfb-f5a9-4f3d-9b34-b111a1ae8e6c",
+      "id": "543503a1-b104-48a5-913f-e4d5f85fab11",
       "key": "expectedSurfaceVentilationStatusLabel",
       "value": ""
     },
     {
-      "id": "8ad5452d-2366-4ce9-82a4-f92e4f4392d5",
+      "id": "30f43988-fb19-4773-bfae-fa712d19ef45",
       "key": "expectedSurfaceVentilationStatusValue",
       "value": ""
     },
     {
-      "id": "43d8ed7b-8b7e-4c7e-a0dc-21fd291e33d7",
+      "id": "390921ce-fbc1-460c-b2cb-476addd6294e",
       "key": "expectedAmbientTemperatureLabel",
       "value": ""
     },
     {
-      "id": "59a1221e-31f7-47e0-84fb-66f9950418fb",
+      "id": "db37d436-6466-4f1e-88fe-bbcb1d9566f8",
       "key": "expectedAmbientTemperatureValue",
       "value": ""
     },
     {
-      "id": "cf14bb6c-d229-4b33-8e70-cf6da73cde53",
+      "id": "71e8d12c-7723-4e99-b55e-67f272d3677d",
       "key": "expectedAmbientHumidityLabel",
       "value": ""
     },
     {
-      "id": "25819269-9664-421f-a3c8-0b0deb4ea2f2",
+      "id": "3e1052c4-3851-4e82-8003-acb2560b79a4",
       "key": "expectedAmbientHumidityValue",
       "value": ""
     },
     {
-      "id": "1eb7f43b-8da8-4771-b52c-5a9ebe1df90b",
+      "id": "ee474685-8939-4230-8388-58baba2cf7c0",
       "key": "expectedHeatingStatusLabel",
       "value": ""
     },
     {
-      "id": "73f578fa-2d48-425f-a4f2-3b5bd2b3dbf5",
+      "id": "99252331-4a7d-416a-a7b1-c81d25987497",
       "key": "expectedHeatingStatusValue",
       "value": ""
     }

@@ -13,6 +13,15 @@
           "script": {
             "id": "92de25e7-fd83-46fa-93c5-964a245d1513",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Database Reset Successful\", function () {",
               "    pm.response.to.have.status(200);",
               "    var jsonData = pm.response.json();",
@@ -58,6 +67,15 @@
           "script": {
             "id": "cb8489f1-29be-40f8-8d0e-ba8dbcf802c7",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Initial Ventilation Set Values Correct\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -129,6 +147,15 @@
           "script": {
             "id": "7d5fc525-bff6-4fec-b3da-0fc8ada9c6f8",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Update Request Accepted\", function () {",
               "    // 1. Check HTTP 200 OK",
               "    pm.response.to.have.status(200);",
@@ -140,6 +167,16 @@
               "    pm.expect(jsonData).to.have.property(\"status\");",
               "    pm.expect(jsonData.status).to.eql(\"success\");",
               "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "a3de295f-428b-4625-a4be-1bd32dd968f5",
+            "exec": [
+              ""
             ],
             "type": "text/javascript"
           }
@@ -179,6 +216,15 @@
           "script": {
             "id": "cb8489f1-29be-40f8-8d0e-ba8dbcf802c7",
             "exec": [
+              "/* Copyright 2025 Uwe Martin",
+              "",
+              "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+              "",
+              "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+              "",
+              "THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+              "*/",
+              "",
               "pm.test(\"Secondary Ventilation Set Values Correct\", function () {",
               "    // 1. Check status code",
               "    pm.response.to.have.status(200);",
@@ -201,6 +247,16 @@
               "    pm.expect(parseFloat(settings.ventilationSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
               "    pm.expect(parseFloat(settings.ventilationSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
               "});"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "2614a3a1-3a3f-46a5-b02a-22eded06e512",
+            "exec": [
+              ""
             ],
             "type": "text/javascript"
           }
@@ -250,27 +306,27 @@
   },
   "variable": [
     {
-      "id": "41c2042a-46e8-4862-acf3-9c5580fb66fa",
+      "id": "2bec19d2-e953-4977-adb7-2e9d5ce29cb6",
       "key": "initialVentilationSwitchOnTemp",
       "value": ""
     },
     {
-      "id": "e77384fc-7528-4240-a885-f50a7fad11fa",
+      "id": "f00b1d2c-dfe5-429c-accf-e143d7413756",
       "key": "initialVentilationSwitchOffTemp",
       "value": ""
     },
     {
-      "id": "f0dfffdc-7e4d-42d2-a04d-63438b833e68",
+      "id": "0c9eb799-b683-4e8f-93f6-0c0f82435871",
       "key": "secondaryVentilationSwitchOnTemp",
       "value": ""
     },
     {
-      "id": "d74ae669-f503-40d2-8b29-5d72bc48d4b8",
+      "id": "dec9f777-f664-4c1d-a51d-7c0904e5f74f",
       "key": "secondaryVentilationSwitchOffTemp",
       "value": ""
     },
     {
-      "id": "59e0f141-a1db-47aa-b528-8b5533a09a7d",
+      "id": "7a0db6fb-e622-4da8-8697-9cc79d346bb8",
       "key": "baseUrl",
       "value": ""
     }
