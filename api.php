@@ -12,6 +12,18 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 require_once 'db.php';
 require_once 'functions.php';
 
+header("Access-Control-Allow-Origin: *"); 
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS"); // Allow necessary methods
+header("Access-Control-Allow-Headers: Content-Type, Authorization"); // Allow necessary headers
+header("Access-Control-Max-Age: 86400"); // Cache preflight for 24 hours
+
+// 0. Handle the OPTIONS (Preflight) request first and exit.
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    // Send the headers and exit successfully with a 200 OK status.
+    http_response_code(200);
+    exit(); 
+}
+
 // 1. AUTHENTICATION
 // For each request, the API shall validate the credentials
 if (!isset($_SERVER['PHP_AUTH_USER'])) {
