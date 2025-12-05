@@ -53,15 +53,20 @@
               "    // 4. Assert values",
               "    var ballingLogEntry = jsonData[0];",
               "    ",
-              "    pm.expect(ballingLogEntry).to.have.property(\"timestamp\");",
-              "    pm.expect(ballingLogEntry).to.have.property(\"pumpId\");",
-              "    pm.expect(ballingLogEntry).to.have.property(\"dosingVolume\");",
-              "    pm.expect(ballingLogEntry).to.have.property(\"label\");",
+              "    var expectedBallingTimestampLabel = pm.collectionVariables.get(\"expectedBallingTimestampLabel\")",
+              "    var expectedBallingPumpIdLabel = pm.collectionVariables.get(\"expectedBallingPumpIdLabel\")",
+              "    var expectedBallingDosingVolumeLabel = pm.collectionVariables.get(\"expectedBallingDosingVolumeLabel\")",
+              "    var expectedBallingLabelLabel = pm.collectionVariables.get(\"expectedBallingLabelLabel\")",
               "",
-              "    var expectedLogTime = pm.collectionVariables.get(\"expectedLogTime\")",
-              "    var expectedLogPumpId = pm.collectionVariables.get(\"expectedLogPumpId\")",
-              "    var expectedLogDosingVolume = pm.collectionVariables.get(\"expectedLogDosingVolume\")",
-              "    var expectedLogLabel = pm.collectionVariables.get(\"expectedLogLabel\")",
+              "    pm.expect(ballingLogEntry).to.have.property(expectedBallingTimestampLabel);",
+              "    pm.expect(ballingLogEntry).to.have.property(expectedBallingPumpIdLabel);",
+              "    pm.expect(ballingLogEntry).to.have.property(expectedBallingDosingVolumeLabel);",
+              "    pm.expect(ballingLogEntry).to.have.property(expectedBallingLabelLabel);",
+              "",
+              "    var expectedLogTime = pm.collectionVariables.get(\"expectedLogTimeValue\")",
+              "    var expectedLogPumpId = pm.collectionVariables.get(\"expectedLogPumpIdValue\")",
+              "    var expectedLogDosingVolume = pm.collectionVariables.get(\"expectedLogDosingVolumeValue\")",
+              "    var expectedLogLabel = pm.collectionVariables.get(\"expectedLogLabelValue\")",
               "    ",
               "    // Calculate \"Today's Date\" in YYYY-MM-DD format",
               "    var today = new Date();",
@@ -143,13 +148,17 @@
               "    // 4. Assert values",
               "    var ballingSetValue = jsonData[0];",
               "    ",
-              "    pm.expect(ballingSetValue).to.have.property(\"pumpId\");",
-              "    pm.expect(ballingSetValue).to.have.property(\"dosingVolume\");",
-              "    pm.expect(ballingSetValue).to.have.property(\"label\");",
+              "    var expectedBallingPumpIdLabel = pm.collectionVariables.get(\"expectedBallingPumpIdLabel\")",
+              "    var expectedBallingDosingVolumeLabel = pm.collectionVariables.get(\"expectedBallingDosingVolumeLabel\")",
+              "    var expectedBallingDosingLabelLabel = pm.collectionVariables.get(\"expectedBallingLabelLabel\")",
               "",
-              "    var expectedSetValPumpId = pm.collectionVariables.get(\"expectedSetValPumpId\")",
-              "    var expectedSetValDosingVolume = pm.collectionVariables.get(\"expectedInitialSetValDosingVolume\")",
-              "    var expectedSetValLabel = pm.collectionVariables.get(\"expectedSetValLabel\")",
+              "    pm.expect(ballingSetValue).to.have.property(expectedBallingPumpIdLabel);",
+              "    pm.expect(ballingSetValue).to.have.property(expectedBallingDosingVolumeLabel);",
+              "    pm.expect(ballingSetValue).to.have.property(expectedBallingDosingLabelLabel);",
+              "",
+              "    var expectedSetValPumpId = pm.collectionVariables.get(\"expectedSetValPumpIdValue\")",
+              "    var expectedSetValDosingVolume = pm.collectionVariables.get(\"expectedInitialSetValDosingVolumeValue\")",
+              "    var expectedSetValLabel = pm.collectionVariables.get(\"expectedSetValLabelValue\")",
               "    ",
               "    pm.expect(parseInt(ballingSetValue.pumpId)).to.eql(parseInt(expectedSetValPumpId));",
               "    pm.expect(parseFloat(ballingSetValue.dosingVolume)).to.eql(parseFloat(expectedSetValDosingVolume));",
@@ -216,11 +225,11 @@
               "",
               "    // 4. Assert values",
               "    var ballingSetValueUpdateResponse = jsonData;",
-              "    ",
-              "    pm.expect(ballingSetValueUpdateResponse).to.have.property(\"status\");",
               "",
-              "    var ballingSetValueUpdateResponseValue = pm.collectionVariables.get(\"ballingSetValueUpdateResponseValue\");",
-              "    ",
+              "    var ballingSetValueUpdateResponseLabel = pm.collectionVariables.get(\"ballingSetValueUpdateResponseLabel\");",
+              "    pm.expect(ballingSetValueUpdateResponse).to.have.property(ballingSetValueUpdateResponseLabel);",
+              "",
+              "    var ballingSetValueUpdateResponseValue = pm.collectionVariables.get(\"ballingSetValueUpdateResponseValue\");   ",
               "    pm.expect(ballingSetValueUpdateResponse.status).to.eql(ballingSetValueUpdateResponseValue);",
               "});"
             ],
@@ -299,13 +308,17 @@
               "    // 4. Assert values",
               "    var ballingSetValue = jsonData[0];",
               "    ",
-              "    pm.expect(ballingSetValue).to.have.property(\"pumpId\");",
-              "    pm.expect(ballingSetValue).to.have.property(\"dosingVolume\");",
-              "    pm.expect(ballingSetValue).to.have.property(\"label\");",
+              "    var expectedBallingPumpIdLabel = pm.collectionVariables.get(\"expectedBallingPumpIdLabel\")",
+              "    var expectedBallingDosingVolumeLabel = pm.collectionVariables.get(\"expectedBallingDosingVolumeLabel\")",
+              "    var expectedBallingDosingLabelLabel = pm.collectionVariables.get(\"expectedBallingLabelLabel\")",
               "",
-              "    var expectedSetValPumpId = pm.collectionVariables.get(\"expectedSetValPumpId\")",
-              "    var expectedSetValDosingVolume = pm.collectionVariables.get(\"expectedSecondarySetValDosingVolume\")",
-              "    var expectedSetValLabel = pm.collectionVariables.get(\"expectedSetValLabel\")",
+              "    pm.expect(ballingSetValue).to.have.property(expectedBallingPumpIdLabel);",
+              "    pm.expect(ballingSetValue).to.have.property(expectedBallingDosingVolumeLabel);",
+              "    pm.expect(ballingSetValue).to.have.property(expectedBallingDosingLabelLabel);",
+              "",
+              "    var expectedSetValPumpId = pm.collectionVariables.get(\"expectedSetValPumpIdValue\")",
+              "    var expectedSetValDosingVolume = pm.collectionVariables.get(\"expectedSecondarySetValDosingVolumeValue\")",
+              "    var expectedSetValLabel = pm.collectionVariables.get(\"expectedSetValLabelValue\")",
               "    ",
               "    pm.expect(parseInt(ballingSetValue.pumpId)).to.eql(parseInt(expectedSetValPumpId));",
               "    pm.expect(parseFloat(ballingSetValue.dosingVolume)).to.eql(parseFloat(expectedSetValDosingVolume));",
@@ -361,58 +374,78 @@
   },
   "variable": [
     {
-      "id": "d499bf45-faa1-42c3-a5ee-4ee7a5fea1be",
+      "id": "bc42b663-a8b6-4b19-bc95-57c130b6cdef",
       "key": "baseUrl",
       "value": ""
     },
     {
-      "id": "b25e869e-6f8e-4cb5-a20a-20fc1e0ba731",
-      "key": "expectedLogTime",
+      "id": "dcf2c520-4f52-4978-9eca-39553204c2c5",
+      "key": "expectedLogTimeValue",
       "value": ""
     },
     {
-      "id": "eeef572d-ab97-477c-afa3-45b5f23bd4ee",
-      "key": "expectedLogPumpId",
+      "id": "0e7234e3-91f8-4f88-aa19-4391c44341c5",
+      "key": "expectedLogPumpIdValue",
       "value": ""
     },
     {
-      "id": "5a5e0e92-fcb7-451c-8e22-29ba09f93902",
-      "key": "expectedLogDosingVolume",
+      "id": "2f3a4d97-701e-44d6-a1e1-af43ca6ec020",
+      "key": "expectedLogDosingVolumeValue",
       "value": ""
     },
     {
-      "id": "72e54887-6e60-4588-8769-52fd3c7d8021",
-      "key": "expectedLogLabel",
+      "id": "6445b167-4b2e-43e7-bed1-a525a23f0da1",
+      "key": "expectedLogLabelValue",
       "value": ""
     },
     {
-      "id": "1291b639-c7c8-4bea-a7dd-e74b3667e0f6",
-      "key": "expectedSetValPumpId",
+      "id": "299c770e-9e81-4f3c-8b29-4c9d9a2963b6",
+      "key": "expectedSetValPumpIdValue",
       "value": ""
     },
     {
-      "id": "277249b5-fe5f-40b7-9c40-00934109acf7",
-      "key": "expectedInitialSetValDosingVolume",
+      "id": "78a94153-6eed-4446-ab50-0731119a6c17",
+      "key": "expectedInitialSetValDosingVolumeValue",
       "value": ""
     },
     {
-      "id": "e3a8ea51-5b21-40d4-9cf6-e1c04d454a49",
-      "key": "expectedSetValLabel",
+      "id": "898d8ea8-b9c4-4a2c-8ac6-d0bd9e31ede7",
+      "key": "expectedSetValLabelValue",
       "value": ""
     },
     {
-      "id": "63e54428-23b1-429c-b985-7d3d8a3c8e70",
+      "id": "a95dcaeb-aacb-4d98-867e-9ca407add3d2",
       "key": "ballingSetValueUpdateResponseValue",
       "value": ""
     },
     {
-      "id": "4e801441-bbcd-4be3-afee-08da6e1c1ccb",
+      "id": "f4586ca3-ef2c-4455-9e26-254cbc4a56b9",
       "key": "ballingSetValueUpdateResponseLabel",
       "value": ""
     },
     {
-      "id": "2a96b535-c199-4466-a4fc-fd7c3a3b79c1",
-      "key": "expectedSecondarySetValDosingVolume",
+      "id": "540c44d2-0dc1-499d-a373-5279e80e5a32",
+      "key": "expectedSecondarySetValDosingVolumeValue",
+      "value": ""
+    },
+    {
+      "id": "4f0d717d-e05d-4d46-83f9-34efab3d6fc8",
+      "key": "expectedBallingTimestampLabel",
+      "value": ""
+    },
+    {
+      "id": "063e7842-b3c7-44cc-b4ab-993a2e5acfed",
+      "key": "expectedBallingPumpIdLabel",
+      "value": ""
+    },
+    {
+      "id": "42e63b0a-ad22-4183-b5f2-23889c335a61",
+      "key": "expectedBallingDosingVolumeLabel",
+      "value": ""
+    },
+    {
+      "id": "0dce9a82-97cb-4fac-bd28-cc357a2f639d",
+      "key": "expectedBallingLabelLabel",
       "value": ""
     }
   ]
