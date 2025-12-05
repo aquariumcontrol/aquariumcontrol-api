@@ -89,11 +89,14 @@
               "    // 4. Assert values",
               "    var settings = jsonData[0];",
               "    ",
-              "    pm.expect(settings).to.have.property(\"ventilationSwitchOffTemp\");",
-              "    pm.expect(settings).to.have.property(\"ventilationSwitchOnTemp\");",
+              "    var ventilationSwitchOffTempLabel = pm.collectionVariables.get(\"ventilationSwitchOffTempLabel\")",
+              "    var ventilationSwitchOnTempLabel = pm.collectionVariables.get(\"ventilationSwitchOnTempLabel\")",
               "",
-              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"initialVentilationSwitchOnTemp\")",
-              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"initialVentilationSwitchOffTemp\")",
+              "    pm.expect(settings).to.have.property(ventilationSwitchOffTempLabel);",
+              "    pm.expect(settings).to.have.property(ventilationSwitchOnTempLabel);",
+              "",
+              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"initialVentilationSwitchOnTempValue\")",
+              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"initialVentilationSwitchOffTempValue\")",
               "    ",
               "    pm.expect(parseFloat(settings.ventilationSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
               "    pm.expect(parseFloat(settings.ventilationSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
@@ -118,7 +121,7 @@
         "method": "GET",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"ventilationSwitchOnTemp\": {{initialVentilationSwitchOnTemp}},\n    \"ventilationSwitchOffTemp\": {{initialVentilationSwitchOffTemp}}\n}",
+          "raw": "",
           "options": {
             "raw": {
               "language": "json"
@@ -237,12 +240,15 @@
               "",
               "    // 4. Assert values",
               "    var settings = jsonData[0];",
-              "    ",
-              "    pm.expect(settings).to.have.property(\"ventilationSwitchOffTemp\");",
-              "    pm.expect(settings).to.have.property(\"ventilationSwitchOnTemp\");",
               "",
-              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"secondaryVentilationSwitchOnTemp\")",
-              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"secondaryVentilationSwitchOffTemp\")",
+              "    var ventilationSwitchOffTempLabel = pm.collectionVariables.get(\"ventilationSwitchOffTempLabel\")",
+              "    var ventilationSwitchOnTempLabel = pm.collectionVariables.get(\"ventilationSwitchOnTempLabel\")",
+              "",
+              "    pm.expect(settings).to.have.property(ventilationSwitchOffTempLabel);",
+              "    pm.expect(settings).to.have.property(ventilationSwitchOnTempLabel);",
+              "",
+              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"secondaryVentilationSwitchOnTempValue\")",
+              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"secondaryVentilationSwitchOffTempValue\")",
               "    ",
               "    pm.expect(parseFloat(settings.ventilationSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
               "    pm.expect(parseFloat(settings.ventilationSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
@@ -267,7 +273,7 @@
         "method": "GET",
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"ventilationSwitchOnTemp\": {{secondaryVentilationSwitchOnTemp}},\n    \"ventilationSwitchOffTemp\": {{secondaryVentilationSwitchOffTemp}}\n}",
+          "raw": "",
           "options": {
             "raw": {
               "language": "json"
@@ -306,29 +312,40 @@
   },
   "variable": [
     {
-      "id": "2bec19d2-e953-4977-adb7-2e9d5ce29cb6",
-      "key": "initialVentilationSwitchOnTemp",
+      "id": "66aab1b9-4e0a-4523-96c0-1b3392283400",
+      "key": "initialVentilationSwitchOnTempValue",
       "value": ""
     },
     {
-      "id": "f00b1d2c-dfe5-429c-accf-e143d7413756",
-      "key": "initialVentilationSwitchOffTemp",
+      "id": "cd8dca61-f535-4be6-b79e-420f66ca3cce",
+      "key": "initialVentilationSwitchOffTempValue",
       "value": ""
     },
     {
-      "id": "0c9eb799-b683-4e8f-93f6-0c0f82435871",
-      "key": "secondaryVentilationSwitchOnTemp",
+      "id": "238f3919-b77f-4b9f-bdc9-3a5a77bc8279",
+      "key": "secondaryVentilationSwitchOnTempValue",
       "value": ""
     },
     {
-      "id": "dec9f777-f664-4c1d-a51d-7c0904e5f74f",
-      "key": "secondaryVentilationSwitchOffTemp",
+      "id": "1da5ad33-40c4-4938-8bd3-bbd2a6d6ac23",
+      "key": "secondaryVentilationSwitchOffTempValue",
       "value": ""
     },
     {
-      "id": "7a0db6fb-e622-4da8-8697-9cc79d346bb8",
+      "id": "6672b333-aa99-47ef-b65e-9fa006ae12fd",
       "key": "baseUrl",
       "value": ""
+    },
+    {
+      "id": "f00fb003-bec9-4585-86ff-a0ef0a53b118",
+      "key": "ventilationSwitchOffTempLabel",
+      "value": ""
+    },
+    {
+      "id": "663f114e-5195-4027-a7b0-42e1a130996d",
+      "key": "ventilationSwitchOnTempLabel",
+      "value": "",
+      "type": "default"
     }
   ]
 }
