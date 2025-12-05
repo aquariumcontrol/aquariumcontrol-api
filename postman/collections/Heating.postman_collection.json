@@ -89,11 +89,14 @@
               "    // 4. Assert values",
               "    var settings = jsonData[0];",
               "    ",
-              "    pm.expect(settings).to.have.property(\"heatingSwitchOffTemp\");",
-              "    pm.expect(settings).to.have.property(\"heatingSwitchOnTemp\");",
+              "    var heatingSwitchOffTempLabel = pm.collectionVariables.get(\"heatingSwitchOffTempLabel\")",
+              "    var heatingSwitchOnTempLabel = pm.collectionVariables.get(\"heatingSwitchOnTempLabel\")",
               "",
-              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"initialHeatingSwitchOnTemp\")",
-              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"initialHeatingSwitchOffTemp\")",
+              "    pm.expect(settings).to.have.property(heatingSwitchOffTempLabel);",
+              "    pm.expect(settings).to.have.property(heatingSwitchOnTempLabel);",
+              "",
+              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"initialHeatingSwitchOnTempValue\")",
+              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"initialHeatingSwitchOffTempValue\")",
               "    ",
               "    pm.expect(parseFloat(settings.heatingSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
               "    pm.expect(parseFloat(settings.heatingSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
@@ -243,11 +246,14 @@
               "    // 4. Assert values",
               "    var settings = jsonData[0];",
               "    ",
-              "    pm.expect(settings).to.have.property(\"heatingSwitchOffTemp\");",
-              "    pm.expect(settings).to.have.property(\"heatingSwitchOnTemp\");",
+              "    var heatingSwitchOffTempLabel = pm.collectionVariables.get(\"heatingSwitchOffTempLabel\")",
+              "    var heatingSwitchOnTempLabel = pm.collectionVariables.get(\"heatingSwitchOnTempLabel\")",
               "",
-              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"secondaryHeatingSwitchOnTemp\")",
-              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"secondaryHeatingSwitchOffTemp\")",
+              "    pm.expect(settings).to.have.property(heatingSwitchOffTempLabel);",
+              "    pm.expect(settings).to.have.property(heatingSwitchOnTempLabel);",
+              "",
+              "    var expectedSwitchOnValue = pm.collectionVariables.get(\"secondaryHeatingSwitchOnTempValue\")",
+              "    var expectedSwitchOffValue = pm.collectionVariables.get(\"secondaryHeatingSwitchOffTempValue\")",
               "    ",
               "    pm.expect(parseFloat(settings.heatingSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));",
               "    pm.expect(parseFloat(settings.heatingSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));",
@@ -390,29 +396,40 @@
   },
   "variable": [
     {
-      "id": "39becd91-afb9-454f-b6b0-f8c97fa421f9",
+      "id": "e3a5c131-747c-46cf-844b-3d46c48c2a53",
       "key": "baseURL",
       "value": ""
     },
     {
-      "id": "2b1768fb-c334-4bf4-af3e-0a5deea84c5f",
-      "key": "secondaryHeatingSwitchOnTemp",
+      "id": "a02d0eed-ea0a-45a3-b07d-6ed5ed310f44",
+      "key": "secondaryHeatingSwitchOnTempValue",
       "value": ""
     },
     {
-      "id": "579732da-5d28-471a-9402-550c91485731",
-      "key": "secondaryHeatingSwitchOffTemp",
+      "id": "c4f502eb-7908-4f68-88eb-e64850387e72",
+      "key": "secondaryHeatingSwitchOffTempValue",
       "value": ""
     },
     {
-      "id": "9caa4e75-90a9-4cec-90d2-c3d73fe8e538",
-      "key": "initialHeatingSwitchOnTemp",
+      "id": "8dfaac38-d8ff-425b-b26b-95acd5907cf3",
+      "key": "initialHeatingSwitchOnTempValue",
       "value": ""
     },
     {
-      "id": "b2104a9a-3643-479e-8298-086dd4484059",
-      "key": "initialHeatingSwitchOffTemp",
+      "id": "a82d0540-00d6-4484-a227-3853316c0bfe",
+      "key": "initialHeatingSwitchOffTempValue",
       "value": ""
+    },
+    {
+      "id": "203a6beb-f266-48b4-8747-0598d574d0c0",
+      "key": "heatingSwitchOnTempLabel",
+      "value": ""
+    },
+    {
+      "id": "040e9260-a43d-44a6-927e-d4bf44729bfa",
+      "key": "heatingSwitchOffTempLabel",
+      "value": "",
+      "type": "default"
     }
   ]
 }
