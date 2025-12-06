@@ -32,8 +32,12 @@ function convertKeysToSnakeCase($data) {
     $result = [];
     foreach ($data as $key => $value) {
         // Step 1: Insert underscore between letters and numbers (feed01 -> feed_01)
-        // Looks for a non-digit followed by a digit
-        $snakeKey = preg_replace('/(?<=\D)(?=\d)/', '_', $key);
+        // EXCEPTION: Do not insert if the suffix is "pump" (e.g. pump1 stays pump1)
+        // (?<=\D)  : Lookbehind - ensure preceding char is not a digit
+        // (?<!pump): Negative Lookbehind - ensure preceding chars are NOT 'pump'
+        // (?=\d)   : Lookahead - ensure following char is a digit
+        // /i       : Case-insensitive flag (matches Pump, pump, PUMP)
+        $snakeKey = preg_replace('/(?<=\D)(?<!pump)(?=\d)/i', '_', $key);
         
         // Step 2: Insert underscore before uppercase letters (01Duration -> 01_Duration)
         // Looks for an uppercase letter that is not at the start
