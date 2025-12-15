@@ -267,7 +267,7 @@ switch ($action) {
         // Requirements: "Combined transaction of DELETE and INSERT"
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
-        requireParams(['timestamp', 'profileId', 'isWeekly', 'isDaily'], $input);
+        requireParams(['timestamp', 'profileId', 'isWeekly', 'isDaily', 'timestampNew'], $input);
 
         $conn->begin_transaction();
         try {
@@ -278,7 +278,7 @@ switch ($action) {
 
             // Insert new
             $ins = $conn->prepare("INSERT into feed_schedule(timestamp, profile_id, is_weekly, is_daily) VALUES(?, ?, ?, ?)");
-            $ins->bind_param("siii", $input['timestamp'], $input['profileId'], $input['isWeekly'], $input['isDaily']);
+            $ins->bind_param("siii", $input['timestampNew'], $input['profileId'], $input['isWeekly'], $input['isDaily']);
             $ins->execute();
             
             $conn->commit();
