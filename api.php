@@ -236,7 +236,7 @@ switch ($action) {
     case 'create_feed_schedule_entry':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
-        requireParams(['profileId', 'timestamp', 'scheduleIsWeekly', 'scheduleIsDaily'], $input);
+        requireParams(['profileId', 'timestamp', 'isWeekly', 'isDaily'], $input);
 
         // Check existence of feed profile
         $check_feed_profile = $conn->prepare("SELECT profile_id FROM feed_profiles WHERE profile_id = ?");
