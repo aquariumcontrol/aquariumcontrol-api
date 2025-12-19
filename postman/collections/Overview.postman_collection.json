@@ -10,6 +10,7 @@
       "id": "1227ba62-aee1-46b5-8b92-9b969a0d13a9",
       "request": {
         "method": "GET",
+        "header": [],
         "url": {
           "raw": "http://localhost:8080/test_reset_db.php",
           "protocol": "http",
@@ -21,7 +22,8 @@
             "test_reset_db.php"
           ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Load overview signals",
@@ -106,7 +108,9 @@
               "    pm.expect(overviewData[expectedHeatingStatusLabel]).to.equal(expectedHeatingStatusValue);",
               "});"
             ],
-            "type": "text/javascript"
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
           }
         },
         {
@@ -116,7 +120,9 @@
             "exec": [
               ""
             ],
-            "type": "text/javascript"
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
           }
         }
       ],
@@ -126,6 +132,7 @@
       },
       "request": {
         "method": "GET",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "",
@@ -147,7 +154,8 @@
             }
           ]
         }
-      }
+      },
+      "response": []
     }
   ],
   "auth": {

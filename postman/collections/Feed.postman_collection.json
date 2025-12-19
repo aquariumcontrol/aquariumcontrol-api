@@ -46,6 +46,7 @@
       "id": "53f7acf4-71be-4a7b-a36b-48891aade01d",
       "request": {
         "method": "GET",
+        "header": [],
         "url": {
           "raw": "http://localhost:8080/test_reset_db.php",
           "protocol": "http",
@@ -58,7 +59,8 @@
           ]
         },
         "description": "This request is preparing the database for testing:"
-      }
+      },
+      "response": []
     },
     {
       "name": "Load feed log",
@@ -137,6 +139,7 @@
       "id": "b4486f3f-0e6d-43fc-a3da-ed3119de773f",
       "request": {
         "method": "GET",
+        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=load_feed_log",
           "host": [
@@ -150,7 +153,8 @@
           ]
         },
         "description": "This requests retrieves the feed log entries.\n\nThe test data includes exactly one log entry."
-      }
+      },
+      "response": []
     },
     {
       "name": "Initial Load feed profiles",
@@ -257,6 +261,7 @@
       "id": "e2aad4e8-c6df-4786-870e-eaea92ee8aae",
       "request": {
         "method": "GET",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "",
@@ -279,7 +284,8 @@
           ]
         },
         "description": "This request retrieves the feed profiles.\n\nThe test data contains exactly one feed profile of name \"mock\".\n\nThis request \"initial load feed profiles\" will retrieve exactly that feed profile."
-      }
+      },
+      "response": []
     },
     {
       "name": "Update feed profile",
@@ -335,6 +341,7 @@
       "id": "c75dc898-03e1-4ca1-a8b8-d4e9e30d2eba",
       "request": {
         "method": "POST",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"profileId\": 1,\n    \"profileName\": \"Test Profile Updated\",\n    \"feed01Duration\": 15,\n    \"feed01Skimmer\": 1\n}",
@@ -360,7 +367,8 @@
           ]
         },
         "description": "This requests updates attributes of a feed profile identified by its profile id."
-      }
+      },
+      "response": []
     },
     {
       "name": "Secondary Load feed profiles",
@@ -426,6 +434,7 @@
       "id": "d58b9496-61ec-4acb-a007-2ae34af8e169",
       "request": {
         "method": "GET",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "",
@@ -448,7 +457,8 @@
           ]
         },
         "description": "This request retrieves the feed profiles.\n\nThe test data contains exactly one feed profile of name \"mock\" modified by the request \"Update feed profile\".\n\nThis request \"secondary load feed profiles\" will retrieve exactly that feed profile."
-      }
+      },
+      "response": []
     },
     {
       "name": "Initial Create feed profile",
@@ -509,6 +519,7 @@
       "id": "aa756b0c-b00e-4432-a347-f03caa054eef",
       "request": {
         "method": "POST",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"profileName\": \"NewProfile\"\n}",
@@ -534,7 +545,8 @@
           ]
         },
         "description": "This request will create a new feed profile (if no such feed profile already exists).\n\nWith \"initial create feed profile\", a feed profile of name \"NewProfile\" will be created."
-      }
+      },
+      "response": []
     },
     {
       "name": "Secondary Create feed profile",
@@ -590,6 +602,7 @@
       "id": "943a082b-3094-4784-8f88-e7a0c78f9e85",
       "request": {
         "method": "POST",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"profileName\": \"NewProfile\"\n}",
@@ -615,7 +628,8 @@
           ]
         },
         "description": "This request will try to create a new feed profile of name \"NewProfile\".\n\nSince the preceeding request \"initial create feed profile\" already created a profile named \"NewProfile\", this request will fail."
-      }
+      },
+      "response": []
     },
     {
       "name": "Execute feed profile",
@@ -676,6 +690,7 @@
       "id": "48c88af5-c3a1-4b5c-9f07-c4e4d1e47d57",
       "request": {
         "method": "GET",
+        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=execute_feed_profile&profileId=1",
           "host": [
@@ -693,7 +708,8 @@
           ]
         },
         "description": "This query triggers the execution of a feed profile of a given profile id."
-      }
+      },
+      "response": []
     },
     {
       "name": "Create feed schedule entry",
@@ -750,6 +766,7 @@
       "id": "d31720d8-39a2-45cc-849c-666233b27512",
       "request": {
         "method": "POST",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"profileId\": 1,\n    \"timestamp\": \"2025-11-23 01:00:00\",\n    \"scheduleIsWeekly\": 0,\n    \"scheduleIsDaily\": 1\n}",
@@ -774,7 +791,8 @@
             }
           ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Load feed schedule",
@@ -856,6 +874,7 @@
       "id": "c093871c-0cef-44de-a28d-1e3c5c0b7425",
       "request": {
         "method": "GET",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "",
@@ -877,7 +896,8 @@
             }
           ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Update feed schedule entry",
@@ -916,7 +936,9 @@
               "    pm.expect(feedScheduleEntryUpdateResponse.status).to.eql(feedScheduleEntryUpdateResponseValue);",
               "});"
             ],
-            "type": "text/javascript"
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
           }
         },
         {
@@ -926,16 +948,19 @@
             "exec": [
               ""
             ],
-            "type": "text/javascript"
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
           }
         }
       ],
       "id": "fa6450f7-d76b-480b-9f16-55d01167280d",
       "request": {
         "method": "POST",
+        "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"timestamp\": \"2025-11-23 01:00:00\",\n    \"profileId\": 2,\n    \"isWeekly\": 1,\n    \"isDaily\": 0\n}",
+          "raw": "{\n    \"timestamp\": \"2025-11-23 01:00:00\",\n    \"timestampNew\": \"2025-11-24 02:00:00\",\n    \"profileId\": 2,\n    \"isWeekly\": 1,\n    \"isDaily\": 0\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -957,7 +982,8 @@
             }
           ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Delete feed schedule entry",
@@ -1013,6 +1039,7 @@
       "id": "70fcabc6-d4f9-4b16-9d0c-25ded65da286",
       "request": {
         "method": "POST",
+        "header": [],
         "body": {
           "mode": "raw",
           "raw": "{\n    \"timestamp\": \"2025-11-23 01:00:00\"\n}",
@@ -1037,7 +1064,8 @@
             }
           ]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Delete feed profile",
@@ -1094,6 +1122,7 @@
       "id": "6343c13c-8df1-4885-9eba-637f6dfa45af",
       "request": {
         "method": "GET",
+        "header": [],
         "url": {
           "raw": "{{baseUrl}}?action=delete_feed_profile&profileId=1",
           "host": [
@@ -1111,7 +1140,8 @@
           ]
         },
         "description": "This query tries to delete a feed profile of a given feed profile ID.\n\nThe server does not respond with an error in case the profile does not exist."
-      }
+      },
+      "response": []
     }
   ],
   "auth": {

@@ -107,6 +107,13 @@ switch ($action) {
 
     case 'load_balling_set_vals':
         $res = $conn->query("SELECT pump_id, dosing_volume, label FROM balling_set_vals");
+        $data = [];
+        while ($row = $res->fetch_assoc()) {
+            // Explicitly cast to integer and float
+            $row['pump_id'] = (int)$row['pump_id'];
+            $row['dosing_volume'] = (float)$row['dosing_volume'];
+            $data[] = $row;
+        }
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
