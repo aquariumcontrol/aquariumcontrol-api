@@ -255,7 +255,7 @@ switch ($action) {
         }
 
         $stmt = $conn->prepare("INSERT INTO feed_schedule(timestamp, profile_id, is_weekly, is_daily) VALUES(?, ?, ?, ?)");
-        $stmt->bind_param("siii", $input['timestamp'], $input['profileId'], $input['scheduleIsWeekly'], $input['scheduleIsDaily']);
+        $stmt->bind_param("siii", $input['timestamp'], $input['profileId'], $input['isWeekly'], $input['isDaily']);
         if ($stmt->execute()) {
             sendJson(["status" => "success"]);
         } else {
