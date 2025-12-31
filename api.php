@@ -28,11 +28,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 // For each request, the API shall validate the credentials
 if (!isset($_SERVER['PHP_AUTH_USER'])) {
     header('WWW-Authenticate: Basic realm="Aquarium Controller"');
+    header('X-Debug-Reason: No Auth Headers Received');
     sendJson(["error" => "Authentication required"], 401);
 }
 
-$u = $_SERVER['PHP_AUTH_USER'];
-$p = $_SERVER['PHP_AUTH_PW'];
+$u = $_SERVER['PHP_AUTH_USER'] ?? 'NOT_SET';
+$p = $_SERVER['PHP_AUTH_PW'] ?? 'NOT_SET';
+
+// Log debugging info to a file
+$logMsg = date("H:i:s") . " - Login attempt: User=[$u] PassLength=" . strlen($p) . "\n";
 
 // Fetch user and hash from DB
 $stmt = $conn->prepare("SELECT password FROM users WHERE name = ?");
@@ -41,6 +45,9 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 if ($result->num_rows === 0) {
+    header("X-Debug-User-Received: $u");
+    header("X-Debug-Reason: User Not Found in DB");
+    file_put_contents('auth_debug.log', $logMsg . " -> FAIL: User not found in DB\n", FILE_APPEND);
     sendJson(["error" => "Invalid credentials"], 401);
 }
 
@@ -50,8 +57,18 @@ $storedHash = $row['password'];
 // Requirements: "The API shall compute the hash function... when validating"
 // Using standard password_verify (assumes bcrypt hash in DB)
 if (!password_verify($p, $storedHash)) {
+    header('WWW-Authenticate: Basic realm="Aquarium Controller"');
+    // Send safe debug info to headers
+    header("X-Debug-User-Received: $u");
+    header("X-Debug-Pass-Len: " . strlen($p));
+    header("X-Debug-Hash-Start: " . substr($storedHash, 0, 10) . "...");
+    header("X-Debug-Verify-Result: FAIL");
+    
+    file_put_contents('auth_debug.log', $logMsg . " -> FAIL: Hash mismatch. Stored hash starts with: " . substr($storedHash, 0, 10) . "...\n", FILE_APPEND);
     sendJson(["error" => "Invalid credentials"], 401);
 }
+
+file_put_contents('auth_debug.log', $logMsg . " -> SUCCESS!\n", FILE_APPEND);
 $stmt->close();
 
 // 2. ROUTING
@@ -81,7 +98,7 @@ switch ($action) {
             "filteredPhValue" => getSignalValue($basePath . 'atlsscntfc-phfltrd'),
             "conductivity" => getSignalValue($basePath . 'atlsscntfc-conduc'),
             "filteredConductivity" => getSignalValue($basePath . 'atlsscntfc-conducfltrd'),
-            "tankLevelSwitchPosition" => getSignalValue($basePath . 'tnklvlsswtch', 'string'),
+            "tankLevelSwitchPosition" => getSignalValue($basePath . 'tnklvlswtch', 'string'),
             "surfaceVentilationStatus" => getSignalValue($basePath . 'srfcvntltn', 'string'),
             "ambientTemperature" => getSignalValue($basePath . 'ambtemp'),
             "ambientHumidity" => getSignalValue($basePath . 'ambhum'),
