@@ -109,16 +109,33 @@ switch ($action) {
 
     // === BALLING FEATURE ===
     case 'load_balling_log':
+        $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h'; // '24h' or '7d'
         $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
         
-        $sql = "SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label 
+        if ($date) {
+            // Logic for a specific date (Basis for Paging)
+            // Use DATE() to compare only the date part of the timestamp
+            $stmt = $conn->prepare("
+                SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label 
                 FROM balling_log AS b 
                 LEFT JOIN balling_set_vals AS s ON b.pump_id = s.pump_id 
-                WHERE b.timestamp > (NOW() - INTERVAL $interval) 
-                ORDER BY b.timestamp";
+                WHERE DATE(b.timestamp) = ? 
+                ORDER BY b.timestamp DESC
+            ");
+            $stmt->bind_param("s", $date);
+            $stmt->execute();
+            $res = $stmt->get_result();
+        }
+        else {    
+            $sql = "SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label 
+                    FROM balling_log AS b 
+                    LEFT JOIN balling_set_vals AS s ON b.pump_id = s.pump_id 
+                    WHERE b.timestamp > (NOW() - INTERVAL $interval) 
+                    ORDER BY b.timestamp";
         
-        $res = $conn->query($sql);
+            $res = $conn->query($sql);
+        }
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
@@ -140,16 +157,33 @@ switch ($action) {
 
     // === FEED FEATURE ===
     case 'load_feed_log':
+        $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h';
         $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
         
-        $sql = "SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
+        if ($date) {
+            // Logic for a specific date (Basis for Paging)
+            // Use DATE() to compare only the date part of the timestamp
+            $stmt = $conn->prepare("
+                SELECT fl.timestamp, fl.feeder_on_time, fl.profile_name, fl.profile_id 
                 FROM feed_log AS fl 
                 LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
-                WHERE fl.timestamp > (NOW() - INTERVAL $interval) 
-                ORDER BY fl.timestamp";
+                WHERE DATE(fl.timestamp) = ? 
+                ORDER BY fl.timestamp DESC
+            ");
+            $stmt->bind_param("s", $date);
+            $stmt->execute();
+            $res = $stmt->get_result();
+        }
+        else {
+            $sql = "SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
+                    FROM feed_log AS fl 
+                    LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
+                    WHERE fl.timestamp > (NOW() - INTERVAL $interval) 
+                    ORDER BY fl.timestamp";
         
-        $res = $conn->query($sql);
+            $res = $conn->query($sql);
+        }
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
@@ -342,11 +376,27 @@ switch ($action) {
 
     // === REFILL FEATURE ===
     case 'load_refill_log':
+        $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h';
         $interval = ($period === '7d') ? '7 DAY' : '1 DAY';
         
-        $sql = "SELECT timestamp, duration, volume, error_code FROM refill_log WHERE Timestamp > (NOW() - INTERVAL $interval)";
-        $res = $conn->query($sql);
+        if ($date) {
+            // Logic for a specific date (Basis for Paging)
+            // Use DATE() to compare only the date part of the timestamp
+            $stmt = $conn->prepare("
+                SELECT timestamp, duration, volume, error_code 
+                FROM refill_log 
+                WHERE DATE(timestamp) = ? 
+                ORDER BY timestamp DESC
+            ");
+            $stmt->bind_param("s", $date);
+            $stmt->execute();
+            $res = $stmt->get_result();
+        }
+        else {
+            $sql = "SELECT timestamp, duration, volume, error_code FROM refill_log WHERE Timestamp > (NOW() - INTERVAL $interval)";
+            $res = $conn->query($sql);
+        }
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
