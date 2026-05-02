@@ -165,7 +165,7 @@ switch ($action) {
             // Logic for a specific date (Basis for Paging)
             // Use DATE() to compare only the date part of the timestamp
             $stmt = $conn->prepare("
-                SELECT fl.timestamp, fl.feeder_on_time, fl.profile_name, fl.profile_id 
+                SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
                 FROM feed_log AS fl 
                 LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
                 WHERE DATE(fl.timestamp) = ? 
