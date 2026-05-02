@@ -108,6 +108,14 @@ switch ($action) {
         break;
 
     // === BALLING FEATURE ===
+    case 'load_balling_log_start':
+        $stmt = $conn->prepare("
+            SELECT timestamp FROM balling_log ORDER by timestamp ASC LIMIT 1;
+        ");
+        $stmt->execute();
+        $res = $stmt->get_result();
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
     case 'load_balling_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h'; // '24h' or '7d'
@@ -156,6 +164,14 @@ switch ($action) {
         break;
 
     // === FEED FEATURE ===
+    case 'load_feed_log_start':
+        $stmt = $conn->prepare("
+            SELECT timestamp FROM feed_log ORDER by timestamp ASC LIMIT 1;
+        ");
+        $stmt->execute();
+        $res = $stmt->get_result();
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
     case 'load_feed_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h';
@@ -375,6 +391,14 @@ switch ($action) {
         break;
 
     // === REFILL FEATURE ===
+    case 'load_refill_log_start':
+        $stmt = $conn->prepare("
+            SELECT timestamp FROM refill_log ORDER by timestamp ASC LIMIT 1;
+        ");
+        $stmt->execute();
+        $res = $stmt->get_result();
+        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        break;
     case 'load_refill_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h';
