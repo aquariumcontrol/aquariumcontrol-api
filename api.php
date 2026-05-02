@@ -114,7 +114,7 @@ switch ($action) {
         ");
         $stmt->execute();
         $res = $stmt->get_result();
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        sendJson($res->fetch_assoc());
         break;
     case 'load_balling_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
@@ -170,7 +170,7 @@ switch ($action) {
         ");
         $stmt->execute();
         $res = $stmt->get_result();
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        sendJson($res->fetch_assoc());
         break;
     case 'load_feed_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
@@ -397,7 +397,7 @@ switch ($action) {
         ");
         $stmt->execute();
         $res = $stmt->get_result();
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        sendJson($res->fetch_assoc());
         break;
     case 'load_refill_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
