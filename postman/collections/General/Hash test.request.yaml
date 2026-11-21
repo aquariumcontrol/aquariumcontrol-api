@@ -1,0 +1,12 @@
+$kind: http-request
+url: '{{baseUrl}}?action=test_hash&hash="dummy"'
+method: GET
+queryParams:
+  action: test_hash
+  hash: '"dummy"'
+auth:
+  type: basic
+  credentials:
+    password: r00th3r
+    username: uwe
+order: 1000

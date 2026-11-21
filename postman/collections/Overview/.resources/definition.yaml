@@ -1,0 +1,34 @@
+$kind: collection
+variables:
+  baseUrl: ""
+  expectedTimestampLabel: ""
+  expectedTimestampValue: ""
+  expectedWaterTemperatureLabel: ""
+  expectedWaterTemperatureValue: ""
+  expectedFilteredWaterTemperatureLabel: ""
+  expectedFilteredWaterTemperatureValue: ""
+  expectedPhValueLabel: ""
+  expectedPhValueValue: ""
+  expectedFilteredPhValueLabel: ""
+  expectedFilteredPhValueValue: ""
+  expectedConductivityLabel: ""
+  expectedConductivityValue: ""
+  expectedFilteredConductivityLabel: ""
+  expectedFilteredConductivityValue: ""
+  expectedTankLevelSwitchPositionLabel: ""
+  expectedTankLevelSwitchPositionValue: ""
+  expectedSurfaceVentilationStatusLabel: ""
+  expectedSurfaceVentilationStatusValue: ""
+  expectedAmbientTemperatureLabel: ""
+  expectedAmbientTemperatureValue: ""
+  expectedAmbientHumidityLabel: ""
+  expectedAmbientHumidityValue: ""
+  expectedHeatingStatusLabel: ""
+  expectedHeatingStatusValue: ""
+auth:
+  - id: 2b326cd5-8f05-4ad8-9802-99241b9fc302
+    type: basic
+    name: basic auth
+    credentials:
+      password: password123
+      username: admin

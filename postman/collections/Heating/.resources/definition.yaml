@@ -1,0 +1,16 @@
+$kind: collection
+variables:
+  baseURL: ""
+  secondaryHeatingSwitchOnTempValue: ""
+  secondaryHeatingSwitchOffTempValue: ""
+  initialHeatingSwitchOnTempValue: ""
+  initialHeatingSwitchOffTempValue: ""
+  heatingSwitchOnTempLabel: ""
+  heatingSwitchOffTempLabel: ""
+auth:
+  - id: 513ced73-6d60-4bd4-9704-225f19640390
+    type: basic
+    name: basic auth
+    credentials:
+      password: password123
+      username: admin

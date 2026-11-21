@@ -1,0 +1,16 @@
+$kind: collection
+variables:
+  initialVentilationSwitchOnTempValue: ""
+  initialVentilationSwitchOffTempValue: ""
+  secondaryVentilationSwitchOnTempValue: ""
+  secondaryVentilationSwitchOffTempValue: ""
+  baseUrl: ""
+  ventilationSwitchOffTempLabel: ""
+  ventilationSwitchOnTempLabel: ""
+auth:
+  - id: a8ce0457-78b7-45b8-a45c-2d4530798fd2
+    type: basic
+    name: basic auth
+    credentials:
+      password: password123
+      username: admin

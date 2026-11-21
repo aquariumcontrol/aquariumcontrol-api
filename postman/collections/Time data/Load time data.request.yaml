@@ -1,0 +1,107 @@
+$kind: http-request
+url: "{{baseUrl}}?action=load_time_data"
+method: GET
+queryParams:
+  action: load_time_data
+scripts:
+  - type: afterResponse
+    code: |-
+      /* Copyright 2025 Uwe Martin
+
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+      */
+
+      pm.test("Time data transmitted.", function () {
+          // 1. Check status code
+          pm.response.to.have.status(200);
+
+          // 2. Parse JSON
+          var jsonData = pm.response.json();
+
+          // 3. Assert structure: It should be an array with exactly 1 object
+          pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);
+
+          // 4. Assert values
+          var data = jsonData[0];
+          
+          var expectedTimestampLabel = pm.collectionVariables.get("expectedTimestampLabel")
+          var expectedWaterTemperatureLabel = pm.collectionVariables.get("expectedWaterTemperatureLabel")
+          var expectedWaterTemperatureFilteredLabel = pm.collectionVariables.get("expectedWaterTemperatureFilteredLabel")
+          var expectedPhValueLabel = pm.collectionVariables.get("expectedPhValueLabel")
+          var expectedPhValueFilteredLabel = pm.collectionVariables.get("expectedPhValueFilteredLabel")
+          var expectedConductivityLabel = pm.collectionVariables.get("expectedConductivityLabel")
+          var expectedConductivityFilteredLabel = pm.collectionVariables.get("expectedConductivityFilteredLabel")
+          var expectedRefillInProgressLabel = pm.collectionVariables.get("expectedRefillInProgressLabel")
+          var expectedTankLevelSwitchPositionLabel = pm.collectionVariables.get("expectedTankLevelSwitchPositionLabel")
+          var expectedTankLevelSwitchInvalidLabel = pm.collectionVariables.get("expectedTankLevelSwitchInvalidLabel")
+          var expectedTankLevelSwitchPositionStabilizedLabel = pm.collectionVariables.get("expectedTankLevelSwitchPositionStabilizedLabel")
+          var expectedSurfaceVentilationStatusLabel = pm.collectionVariables.get("expectedSurfaceVentilationStatusLabel")
+          var expectedAmbientTemperatureLabel = pm.collectionVariables.get("expectedAmbientTemperatureLabel")
+          var expectedAmbientHumidityLabel = pm.collectionVariables.get("expectedAmbientHumidityLabel")
+          var expectedheaterStatusLabel = pm.collectionVariables.get("expectedHeaterStatusLabel")
+
+          pm.expect(data).to.have.property(expectedTimestampLabel);
+          pm.expect(data).to.have.property(expectedWaterTemperatureLabel);
+          pm.expect(data).to.have.property(expectedWaterTemperatureFilteredLabel);
+          pm.expect(data).to.have.property(expectedPhValueLabel);
+          pm.expect(data).to.have.property(expectedPhValueFilteredLabel);
+          pm.expect(data).to.have.property(expectedConductivityLabel);
+          pm.expect(data).to.have.property(expectedConductivityFilteredLabel);
+          pm.expect(data).to.have.property(expectedRefillInProgressLabel);
+          pm.expect(data).to.have.property(expectedTankLevelSwitchPositionLabel);
+          pm.expect(data).to.have.property(expectedTankLevelSwitchInvalidLabel);
+          pm.expect(data).to.have.property(expectedTankLevelSwitchPositionStabilizedLabel);
+          pm.expect(data).to.have.property(expectedSurfaceVentilationStatusLabel);
+          pm.expect(data).to.have.property(expectedAmbientTemperatureLabel);
+          pm.expect(data).to.have.property(expectedAmbientHumidityLabel);
+          pm.expect(data).to.have.property(expectedheaterStatusLabel);
+
+          var expectedTimestampValue = pm.collectionVariables.get("expectedTimestampValue")
+          var expectedWaterTemperatureValue = pm.collectionVariables.get("expectedWaterTemperatureValue")
+          var expectedWaterTemperatureFilteredValue = pm.collectionVariables.get("expectedWaterTemperatureFilteredValue")
+          var expectedPhValueValue = pm.collectionVariables.get("expectedPhValueValue")
+          var expectedPhValueFilteredValue = pm.collectionVariables.get("expectedPhValueFilteredValue")
+          var expectedConductivityValue = pm.collectionVariables.get("expectedConductivityValue")
+          var expectedConductivityFilteredValue = pm.collectionVariables.get("expectedConductivityFilteredValue")
+          var expectedRefillInProgressValue = pm.collectionVariables.get("expectedRefillInProgressValue")
+          var expectedTankLevelSwitchPositionValue = pm.collectionVariables.get("expectedTankLevelSwitchPositionValue")
+          var expectedTankLevelSwitchInvalidValue = pm.collectionVariables.get("expectedTankLevelSwitchInvalidValue")
+          var expectedTankLevelSwitchPositionStabilizedValue = pm.collectionVariables.get("expectedTankLevelSwitchPositionStabilizedValue")
+          var expectedSurfaceVentilationStatusValue = pm.collectionVariables.get("expectedSurfaceVentilationStatusValue")
+          var expectedAmbientTemperatureValue = pm.collectionVariables.get("expectedAmbientTemperatureValue")
+          var expectedAmbientHumidityValue = pm.collectionVariables.get("expectedAmbientHumidityValue")
+          var expectedheaterStatusValue = pm.collectionVariables.get("expectedHeaterStatusValue")
+
+          var expectedTimeValue = pm.collectionVariables.get("expectedTimeValue")
+
+          // Calculate "Today's Date" in YYYY-MM-DD format
+          var today = new Date();
+          var yyyy = today.getFullYear();
+          var mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+          var dd = String(today.getDate()).padStart(2, '0');
+          
+          var expectedDateValue = yyyy + '-' + mm + '-' + dd;
+          var expectedTimestampValue = expectedDateValue + " " + expectedTimeValue; 
+
+          pm.expect(parseFloat(data[expectedTimestampLabel])).to.eql(parseFloat(expectedTimestampValue));
+          pm.expect(parseFloat(data[expectedWaterTemperatureLabel])).to.eql(parseFloat(expectedWaterTemperatureValue));
+          pm.expect(parseFloat(data[expectedWaterTemperatureFilteredLabel])).to.eql(parseFloat(expectedWaterTemperatureFilteredValue));
+          pm.expect(parseFloat(data[expectedPhValueLabel])).to.eql(parseFloat(expectedPhValueValue));
+          pm.expect(parseFloat(data[expectedPhValueFilteredLabel])).to.eql(parseFloat(expectedPhValueFilteredValue));
+          pm.expect(parseFloat(data[expectedConductivityLabel])).to.eql(parseFloat(expectedConductivityValue));
+          pm.expect(parseFloat(data[expectedConductivityFilteredLabel])).to.eql(parseFloat(expectedConductivityFilteredValue));  
+          pm.expect(parseInt(data[expectedRefillInProgressLabel])).to.eql(parseInt(expectedRefillInProgressValue));
+          pm.expect(parseInt(data[expectedTankLevelSwitchPositionLabel])).to.eql(parseInt(expectedTankLevelSwitchPositionValue));
+          pm.expect(parseInt(data[expectedTankLevelSwitchInvalidLabel])).to.eql(parseInt(expectedTankLevelSwitchInvalidValue));
+          pm.expect(parseInt(data[expectedTankLevelSwitchPositionStabilizedLabel])).to.eql(parseInt(expectedTankLevelSwitchPositionStabilizedValue));
+          pm.expect(parseInt(data[expectedSurfaceVentilationStatusLabel])).to.eql(parseInt(expectedSurfaceVentilationStatusValue));
+          pm.expect(parseFloat(data[expectedAmbientTemperatureLabel])).to.eql(parseFloat(expectedAmbientTemperatureValue));
+          pm.expect(parseFloat(data[expectedAmbientHumidityLabel])).to.eql(parseFloat(expectedAmbientHumidityValue));
+          pm.expect(parseInt(data[expectedheaterStatusLabel])).to.eql(parseFloat(expectedheaterStatusValue));
+      });
+    language: text/javascript
+order: 2000

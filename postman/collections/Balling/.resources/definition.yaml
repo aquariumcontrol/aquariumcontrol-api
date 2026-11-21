@@ -1,0 +1,24 @@
+$kind: collection
+variables:
+  baseUrl: ""
+  expectedLogTimeValue: ""
+  expectedLogPumpIdValue: ""
+  expectedLogDosingVolumeValue: ""
+  expectedLogLabelValue: ""
+  expectedSetValPumpIdValue: ""
+  expectedInitialSetValDosingVolumeValue: ""
+  expectedSetValLabelValue: ""
+  ballingSetValueUpdateResponseValue: ""
+  ballingSetValueUpdateResponseLabel: ""
+  expectedSecondarySetValDosingVolumeValue: ""
+  expectedBallingTimestampLabel: ""
+  expectedBallingPumpIdLabel: ""
+  expectedBallingDosingVolumeLabel: ""
+  expectedBallingLabelLabel: ""
+auth:
+  - id: 5bc232d5-1597-4a3e-abc0-0f4250e1ce0a
+    type: basic
+    name: basic auth
+    credentials:
+      password: password123
+      username: admin

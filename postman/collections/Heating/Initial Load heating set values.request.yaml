@@ -1,0 +1,52 @@
+$kind: http-request
+description: This requests loads two floating point values from the database representing the lower and upper target values for the heating control.
+url: "{{baseURL}}?action=load_heating_set_vals"
+method: GET
+queryParams:
+  action: load_heating_set_vals
+body:
+  type: json
+  content: |-
+    {
+        "heatingSwitchOnTemp": {{initialHeatingSwitchOnTemp}},
+        "heatingSwitchOffTemp": {{initialHeatingSwitchOffTemp}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      /* Copyright 2025 Uwe Martin
+
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+      */
+
+      pm.test("Initial Heating Set Values Correct", function () {
+          // 1. Check status code
+          pm.response.to.have.status(200);
+
+          // 2. Parse JSON
+          var jsonData = pm.response.json();
+
+          // 3. Assert structure: It should be an array with exactly 1 object
+          pm.expect(jsonData).to.be.an('array').that.has.lengthOf(1);
+
+          // 4. Assert values
+          var settings = jsonData[0];
+          
+          var heatingSwitchOffTempLabel = pm.collectionVariables.get("heatingSwitchOffTempLabel")
+          var heatingSwitchOnTempLabel = pm.collectionVariables.get("heatingSwitchOnTempLabel")
+
+          pm.expect(settings).to.have.property(heatingSwitchOffTempLabel);
+          pm.expect(settings).to.have.property(heatingSwitchOnTempLabel);
+
+          var expectedSwitchOnValue = pm.collectionVariables.get("initialHeatingSwitchOnTempValue")
+          var expectedSwitchOffValue = pm.collectionVariables.get("initialHeatingSwitchOffTempValue")
+          
+          pm.expect(parseFloat(settings.heatingSwitchOffTemp)).to.eql(parseFloat(expectedSwitchOffValue));
+          pm.expect(parseFloat(settings.heatingSwitchOnTemp)).to.eql(parseFloat(expectedSwitchOnValue));
+      });
+    language: text/javascript
+order: 2000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8080/test_reset_db.php
+method: GET
+order: 1000
