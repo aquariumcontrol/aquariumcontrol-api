@@ -18,6 +18,7 @@ header("Access-Control-Allow-Headers: Content-Type, Authorization"); // Allow ne
 header("Access-Control-Max-Age: 86400"); // Cache preflight for 24 hours
 
 // 0. Handle the OPTIONS (Preflight) request first and exit.
+// [impl->SW_REQ__api__cors_preflight]
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     // Send the headers and exit successfully with a 200 OK status.
     http_response_code(200);
@@ -26,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 // 1. AUTHENTICATION
 // For each request, the API shall validate the credentials
+// [impl->SW_REQ__api__basic_auth_bcrypt]
 if (!isset($_SERVER['PHP_AUTH_USER'])) {
     header('WWW-Authenticate: Basic realm="Aquarium Controller"');
     header('X-Debug-Reason: No Auth Headers Received');
@@ -77,10 +79,12 @@ $action = $_GET['action'] ?? '';
 switch ($action) {
 
     // === GENERAL ===
+    // [impl->SW_REQ__api__check_auth]
     case 'check_auth':
         sendJson(["status" => "authorized", "message" => "Credentials valid"]);
         break;
 
+    // [impl->SW_REQ__api__test_hash]
     case 'test_hash':
         // Requirement: "calculate the hash function of a string given as parameter"
         $input = $_GET['string'] ?? '';
@@ -88,6 +92,7 @@ switch ($action) {
         break;
 
     // === OVERVIEW FEATURE ===
+    // [impl->SW_REQ__api__load_overview_signals]
     case 'load_overview_signals':
         $basePath = '/var/local/aquarium-ctrl/';
         $data = [
@@ -108,6 +113,7 @@ switch ($action) {
         break;
 
     // === BALLING FEATURE ===
+    // [impl->SW_REQ__api__load_balling_log_start]
     case 'load_balling_log_start':
         $stmt = $conn->prepare("
             SELECT timestamp FROM balling_log ORDER by timestamp ASC LIMIT 1;
@@ -116,6 +122,7 @@ switch ($action) {
         $res = $stmt->get_result();
         sendJson($res->fetch_assoc());
         break;
+    // [impl->SW_REQ__api__load_balling_log]
     case 'load_balling_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h'; // '24h' or '7d'
@@ -147,11 +154,13 @@ switch ($action) {
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__load_balling_set_vals]
     case 'load_balling_set_vals':
         $res = $conn->query("SELECT pump_id, dosing_volume, label FROM balling_set_vals");
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__update_balling_set_vals]
     case 'update_balling_set_vals':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -164,6 +173,7 @@ switch ($action) {
         break;
 
     // === FEED FEATURE ===
+    // [impl->SW_REQ__api__load_feed_log_start]
     case 'load_feed_log_start':
         $stmt = $conn->prepare("
             SELECT timestamp FROM feed_log ORDER by timestamp ASC LIMIT 1;
@@ -172,6 +182,7 @@ switch ($action) {
         $res = $stmt->get_result();
         sendJson($res->fetch_assoc());
         break;
+    // [impl->SW_REQ__api__load_feed_log]
     case 'load_feed_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h';
@@ -203,11 +214,13 @@ switch ($action) {
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__load_feed_profiles]
     case 'load_feed_profiles':
         $res = $conn->query("SELECT * FROM feed_profiles");
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__update_feed_profile]
     case 'update_feed_profile':
         // This would require a dynamic UPDATE based on which fields are sent
         // Implementing generic logic for brevity
@@ -242,6 +255,7 @@ switch ($action) {
         sendJson(["status" => "success"]);
         break;
 
+    // [impl->SW_REQ__api__create_feed_profile]
     case 'create_feed_profile':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -264,6 +278,7 @@ switch ($action) {
         }
         break;
 
+    // [impl->SW_REQ__api__execute_feed_profile]
     case 'execute_feed_profile':
         $id = $_GET['profileId'] ?? null;
         if (!$id) sendJson(["error" => "Missing profileId"], 400);
@@ -280,6 +295,7 @@ switch ($action) {
         sendJson(["status" => "executed", "output" => $output]);
         break;
 
+    // [impl->SW_REQ__api__delete_feed_profile]
     case 'delete_feed_profile':
         $id = $_GET['profileId'] ?? null;
         if (!$id) sendJson(["error" => "Missing profileId"], 400);
@@ -290,6 +306,7 @@ switch ($action) {
         sendJson(["status" => "deleted"]);
         break;
 
+    // [impl->SW_REQ__api__load_feed_schedule]
     case 'load_feed_schedule':       
         $sql = "SELECT fs.timestamp, fs.profile_id, fp.profile_name, fs.is_weekly, fs.is_daily
                 FROM feed_schedule AS fs
@@ -300,6 +317,7 @@ switch ($action) {
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__create_feed_schedule_entry]
     case 'create_feed_schedule_entry':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -330,6 +348,7 @@ switch ($action) {
         }
         break;
 
+    // [impl->SW_REQ__api__update_feed_schedule_entry]
     case 'update_feed_schedule_entry':
         // Requirements: "Combined transaction of DELETE and INSERT"
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
@@ -356,6 +375,7 @@ switch ($action) {
         }
         break;
     
+    // [impl->SW_REQ__api__delete_feed_schedule_entry]
     case 'delete_feed_schedule_entry':
        if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -368,11 +388,13 @@ switch ($action) {
         break;
 
     // === HEATING FEATURE ===
+    // [impl->SW_REQ__api__load_heating_set_vals]
     case 'load_heating_set_vals':
         $res = $conn->query("SELECT heating_switch_off_temp, heating_switch_on_temp FROM heating_set_vals");
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__update_heating_set_vals]
     case 'update_heating_set_vals':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -385,12 +407,14 @@ switch ($action) {
         sendJson(["status" => "success"]);
         break;
 
+    // [impl->SW_REQ__api__load_heating_stats]
     case 'load_heating_stats':
         $res = $conn->query("SELECT date, energy, ambient_temp_average, water_temp_average, heating_control_runtime FROM heating_stats");
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
     // === REFILL FEATURE ===
+    // [impl->SW_REQ__api__load_refill_log_start]
     case 'load_refill_log_start':
         $stmt = $conn->prepare("
             SELECT timestamp FROM refill_log ORDER by timestamp ASC LIMIT 1;
@@ -399,6 +423,7 @@ switch ($action) {
         $res = $stmt->get_result();
         sendJson($res->fetch_assoc());
         break;
+    // [impl->SW_REQ__api__load_refill_log]
     case 'load_refill_log':
         $date = $_GET['date'] ?? null; // Format expected: 'YYYY-MM-DD'
         $period = $_GET['period'] ?? '24h';
@@ -424,11 +449,13 @@ switch ($action) {
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__load_refill_state]
     case 'load_refill_state':
         $path = '/var/local/aquarium-ctrl/refillctrl';
         sendJson(["refill_control_state" => getSignalValue($path, 'string')]);
         break;
 
+    // [impl->SW_REQ__api__set_refill_state]
     case 'set_refill_state':
         $cmd = $_GET['command'] ?? ''; // reset, start, stop
         $validCmds = ['reset', 'start', 'stop'];
@@ -439,11 +466,13 @@ switch ($action) {
         break;
 
     // === ACTUATOR SCHEDULE FEATURE ===
+    // [impl->SW_REQ__api__load_actuator_schedule]
     case 'load_actuator_schedule':
         $res = $conn->query("SELECT schedule_type, start_time, stop_time, is_active FROM schedule");
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__update_actuator_schedule]
     case 'update_actuator_schedule':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -481,6 +510,7 @@ switch ($action) {
         break;
 
     // === TIME DATA FEATURE ===
+    // [impl->SW_REQ__api__load_time_data]
     case 'load_time_data':
         $sql = "SELECT timestamp, water_temperature, water_temperature_filtered, ph_value, ph_value_filtered, conductivity, 
                 conductivity_filtered, refill_in_progress, tank_level_switch_position, tank_level_switch_invalid, 
@@ -492,11 +522,13 @@ switch ($action) {
         break;
 
     // === VENTILATION FEATURE ===
+    // [impl->SW_REQ__api__load_ventilation_set_vals]
     case 'load_ventilation_set_vals':
         $res = $conn->query("SELECT ventilation_switch_off_temp, ventilation_switch_on_temp FROM ventilation_set_vals");
         sendJson($res->fetch_all(MYSQLI_ASSOC));
         break;
 
+    // [impl->SW_REQ__api__update_ventilation_set_vals]
     case 'update_ventilation_set_vals':
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') sendJson(["error" => "POST required"], 405);
         $input = json_decode(file_get_contents('php://input'), true);
@@ -508,6 +540,7 @@ switch ($action) {
         sendJson(["status" => "success"]);
         break;
 
+    // [impl->SW_REQ__api__invalid_action_error]
     default:
         sendJson(["error" => "Invalid or missing action parameter"], 400);
 }

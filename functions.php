@@ -11,6 +11,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 // functions.php
 
 // Helper to convert snake_case keys to camelCase
+// [impl->SW_REQ__api__json_and_naming_conventions]
 function convertKeysToCamelCase($data) {
     $result = [];
     foreach ($data as $key => $value) {
@@ -28,6 +29,7 @@ function convertKeysToCamelCase($data) {
 }
 
 // Helper to convert camelCase keys to snake_case (JSON -> DB)
+// [impl->SW_REQ__api__json_and_naming_conventions]
 function convertKeysToSnakeCase($data) {
     $result = [];
     foreach ($data as $key => $value) {
@@ -57,6 +59,7 @@ function convertKeysToSnakeCase($data) {
 }
 
 // Helper to send JSON response with proper headers and converted content
+// [impl->SW_REQ__api__json_and_naming_conventions]
 function sendJson($data, $code = 200) {
     // conversion to camelCase
     if (is_array($data)) {
@@ -93,6 +96,8 @@ function sendJson($data, $code = 200) {
 //    "ambientHumidity": 67.7,
 //    "heatingStatus": "34.6"
 //}    
+// [impl->SW_REQ__api__load_overview_signals]
+// [impl->SW_REQ__api__load_refill_state]
 function getSignalValue($path, $type = 'float') {
     // 1. Try to read the real file
     if (file_exists($path)) {
@@ -119,6 +124,8 @@ function getSignalValue($path, $type = 'float') {
 }
 
 // Helper to execute shell scripts safely
+// [impl->SW_REQ__api__execute_feed_profile]
+// [impl->SW_REQ__api__set_refill_state]
 function executeCommand($cmd) {
     // detailed logging for dev
     error_log("Executing shell command: " . $cmd);
@@ -132,6 +139,7 @@ function executeCommand($cmd) {
 }
 
 // Helper to validate input parameters
+// [impl->SW_REQ__api__json_and_naming_conventions]
 function requireParams($params, $source) {
     foreach ($params as $p) {
         if (!isset($source[$p])) {
