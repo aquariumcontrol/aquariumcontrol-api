@@ -15,7 +15,7 @@ handling requirements for :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    Before evaluating HTTP Basic Authentication, ``api.php`` shall emit the CORS
@@ -35,7 +35,7 @@ handling requirements for :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__authenticate_requests
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    For every non-``OPTIONS`` request, ``api.php`` shall require HTTP Basic
@@ -55,7 +55,7 @@ handling requirements for :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__authenticate_requests
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=check_auth`` after passing HTTP Basic
@@ -72,7 +72,7 @@ handling requirements for :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__authenticate_requests
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=test_hash`` and query parameter ``string``,
@@ -90,7 +90,7 @@ handling requirements for :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    The API helper layer (``functions.php``) shall encode all responses as JSON
@@ -111,7 +111,7 @@ handling requirements for :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When the ``action`` query parameter is omitted or does not match a

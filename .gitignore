@@ -1,5 +1,7 @@
-# Postman local state
-.postman/
+# Hurl local test reports
+junit.xml
+report/
+*.local.env
 
 # PHP / Composer / Environment secrets
 vendor/

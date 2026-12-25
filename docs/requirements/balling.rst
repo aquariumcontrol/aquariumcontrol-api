@@ -15,7 +15,7 @@ Requirements for Balling mineral dosing log queries and setpoint management in
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_balling_log_start``, ``api.php`` shall query
@@ -32,7 +32,7 @@ Requirements for Balling mineral dosing log queries and setpoint management in
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_balling_log``, ``api.php`` shall return
@@ -55,7 +55,7 @@ Requirements for Balling mineral dosing log queries and setpoint management in
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_balling_set_vals``, ``api.php`` shall query
@@ -72,7 +72,7 @@ Requirements for Balling mineral dosing log queries and setpoint management in
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=update_balling_set_vals`` and JSON body

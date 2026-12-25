@@ -3,7 +3,7 @@ aquariumcontrol-api Docs
 ========================
 
 Component-level documentation, software requirements (``sw_req``), auto-extracted
-PHP implementation traces (``code_impl``), and Postman API verification references
+PHP implementation traces (``code_impl``), and Hurl API integration test traces
 (``test_case``) for the authenticated PHP REST API in ``aquariumcontrol-api``.
 
 This directory contains pure Sphinx-Needs RST sources without requiring a local

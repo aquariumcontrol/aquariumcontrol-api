@@ -15,7 +15,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_feed_log_start``, ``api.php`` shall query
@@ -32,7 +32,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_feed_log``, ``api.php`` shall return
@@ -55,7 +55,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_feed_profiles``, ``api.php`` shall return all
@@ -72,7 +72,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=create_feed_profile`` and JSON body
@@ -93,7 +93,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=update_feed_profile`` and JSON body
@@ -114,7 +114,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=delete_feed_profile`` and query parameter
@@ -132,7 +132,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__food__execute_remote_profile
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=execute_feed_profile`` and query parameter
@@ -155,7 +155,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_feed_schedule``, ``api.php`` shall query
@@ -173,7 +173,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=create_feed_schedule_entry`` and JSON
@@ -194,7 +194,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=update_feed_schedule_entry`` and JSON
@@ -215,7 +215,7 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=delete_feed_schedule_entry`` and JSON

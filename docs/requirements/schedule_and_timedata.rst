@@ -15,7 +15,7 @@ time-series telemetry queries in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_actuator_schedule``, ``api.php`` shall query
@@ -32,7 +32,7 @@ time-series telemetry queries in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``POST`` ``action=update_actuator_schedule``, ``api.php``
@@ -53,7 +53,7 @@ time-series telemetry queries in :need:`COMP__api__rest_service`.
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_time_data``, ``api.php`` shall query the

@@ -1,6 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}?action=check_auth"
-method: GET
-queryParams:
-  action: check_auth
-order: 2000

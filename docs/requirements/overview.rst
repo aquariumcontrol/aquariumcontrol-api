@@ -15,7 +15,7 @@ Requirements for live RAM-disk signal retrieval in
    :satisfied_by: COMP__api__rest_service
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: integration_test
-   :tags: needs_impl
+   :tags: needs_impl, needs_itest
    :version: 1
 
    When invoked with ``action=load_overview_signals``, ``api.php`` shall read
