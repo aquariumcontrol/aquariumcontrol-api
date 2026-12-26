@@ -14,6 +14,7 @@ and built centrally by ``aquariumcontrol-doc`` (Option B).
    :maxdepth: 2
 
    components
+   developer_guide
    requirements/index
    generated_traces
    verification
