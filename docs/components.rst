@@ -1,6 +1,6 @@
-==============================
-aquariumcontrol-api Components
-==============================
+===================
+REST API Components
+===================
 
 Software module (``sw_mod`` / ``MOD__``) and component inventory
 (``comp`` / ``COMP__``) for ``aquariumcontrol-api``.

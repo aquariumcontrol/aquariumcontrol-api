@@ -1,6 +1,6 @@
-========================
-aquariumcontrol-api Docs
-========================
+========
+REST API
+========
 
 Component-level documentation, software requirements (``sw_req``), auto-extracted
 PHP implementation traces (``code_impl``), and Hurl API integration test traces
