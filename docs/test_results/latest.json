@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "repo": "aquariumcontrol-api",
+  "short_name": "api",
+  "version": "v0.0.0",
+  "semver": "v0.0.0",
+  "git_branch": "main",
+  "git_commit": "f599601387cac79c9088ee032dd122adcf52ba82",
+  "code_commit": "ae3cad23613760678d44f93685c780123ba6d17b",
+  "git_dirty": false,
+  "timestamp_utc": "2026-12-27T09:46:44Z",
+  "environment": "Docker php:8.2-apache + MariaDB",
+  "source_kind": "junit",
+  "runner": "hurl --test --jobs 1 --variables-file tests/vars.env tests/*.hurl",
+  "summary": {
+    "total": 18,
+    "passed": 9,
+    "failed": 9,
+    "skipped": 0
+  },
+  "coverage": {},
+  "cases": {
+    "tests/01_general.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "01_general.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/02_overview.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "02_overview.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/03_balling.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "03_balling.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/04_feed.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "04_feed.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/05_heating.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "05_heating.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/06_refill.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "06_refill.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/07_actuator_schedule.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "07_actuator_schedule.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/08_time_data.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "08_time_data.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "tests/09_ventilation.hurl": {
+      "result": "passed",
+      "message": ""
+    },
+    "09_ventilation.hurl": {
+      "result": "passed",
+      "message": ""
+    }
+  }
+}
