@@ -172,6 +172,23 @@ switch ($action) {
         sendJson(["status" => "success"]);
         break;
 
+    // [impl->SW_REQ__api__execute_balling_profile]
+    case 'execute_balling_profile':
+        $id = $_GET['pumpId'] ?? null;
+        if (!$id) sendJson(["error" => "Missing pumpId"], 400);
+
+        // Check existence
+        $check = $conn->prepare("SELECT pump_id FROM balling_set_vals WHERE pump_id = ?");
+        $check->bind_param("i", $id);
+        $check->execute();
+        if ($check->get_result()->num_rows === 0) {
+            sendJson(["error" => "Balling profile not found"], 404);
+        }
+
+        $output = executeCommand("/usr/local/bin/aquarium_client balling execute " . escapeshellarg($id));
+        sendJson(["status" => "executed", "output" => $output]);
+        break;
+
     // === FEED FEATURE ===
     // [impl->SW_REQ__api__load_feed_log_start]
     case 'load_feed_log_start':

@@ -124,6 +124,7 @@ function getSignalValue($path, $type = 'float') {
 }
 
 // Helper to execute shell scripts safely
+// [impl->SW_REQ__api__execute_balling_profile]
 // [impl->SW_REQ__api__execute_feed_profile]
 // [impl->SW_REQ__api__set_refill_state]
 function executeCommand($cmd) {

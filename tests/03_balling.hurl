@@ -105,3 +105,31 @@ jsonpath "$[0].pumpId" toInt == 1
 jsonpath "$[0].dosingVolume" toFloat == 0.45
 jsonpath "$[1].pumpId" toInt == 2
 jsonpath "$[1].dosingVolume" toFloat == 0.5
+
+# 10. Reject missing pumpId on execute_balling_profile with HTTP 400
+# [itest->SW_REQ__api__execute_balling_profile]
+GET {{base_url}}/api.php?action=execute_balling_profile
+[BasicAuth]
+{{api_user}}: {{api_pass}}
+HTTP 400
+[Asserts]
+jsonpath "$.error" == "Missing pumpId"
+
+# 11. Reject unknown pumpId on execute_balling_profile with HTTP 404
+# [itest->SW_REQ__api__execute_balling_profile]
+GET {{base_url}}/api.php?action=execute_balling_profile&pumpId=9999
+[BasicAuth]
+{{api_user}}: {{api_pass}}
+HTTP 404
+[Asserts]
+jsonpath "$.error" == "Balling profile not found"
+
+# 12. Execute existing Balling profile via aquarium_client (or dev simulation)
+# [itest->SW_REQ__api__execute_balling_profile]
+GET {{base_url}}/api.php?action=execute_balling_profile&pumpId=1
+[BasicAuth]
+{{api_user}}: {{api_pass}}
+HTTP 200
+[Asserts]
+jsonpath "$.status" == "executed"
+jsonpath "$.output" isString
