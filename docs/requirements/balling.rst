@@ -36,8 +36,9 @@ Requirements for Balling mineral dosing log queries and setpoint management in
    :version: 1
 
    When invoked with ``action=load_balling_log``, ``api.php`` shall return
-   ``timestamp``, ``pump_id``, ``dosing_volume``, and the left-joined
-   ``balling_set_vals.label`` as a ``camelCase`` JSON array:
+   ``timestamp``, ``pump_id``, ``dosing_volume``, the left-joined
+   ``balling_set_vals.label``, and the boolean ``aborted`` flag as a
+   ``camelCase`` JSON array:
 
    * When query parameter ``date`` (``YYYY-MM-DD``) is provided, it shall filter
      entries whose timestamp matches that calendar date using a prepared

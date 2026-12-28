@@ -36,8 +36,8 @@ remote refill command forwarding in :need:`COMP__api__rest_service`.
    :version: 1
 
    When invoked with ``action=load_refill_log``, ``api.php`` shall return
-   ``timestamp``, ``duration``, ``volume``, and ``error_code`` from
-   ``refill_log`` as a ``camelCase`` JSON array:
+   ``timestamp``, ``duration``, ``volume``, ``error_code``, and the boolean
+   ``aborted`` flag from ``refill_log`` as a ``camelCase`` JSON array:
 
    * When query parameter ``date`` (``YYYY-MM-DD``) is provided, it shall filter
      entries whose timestamp matches that calendar date using a prepared

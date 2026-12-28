@@ -31,6 +31,7 @@ jsonpath "$[0].timestamp" isString
 jsonpath "$[0].pumpId" toInt == 1
 jsonpath "$[0].dosingVolume" toFloat == 2.0
 jsonpath "$[0].label" == "Ca"
+jsonpath "$[0].aborted" == false
 
 # 4. Query Balling log by specific calendar date
 # [itest->SW_REQ__api__load_balling_log]
@@ -42,6 +43,7 @@ HTTP 200
 jsonpath "$" count == 1
 jsonpath "$[0].pumpId" toInt == 1
 jsonpath "$[0].label" == "Ca"
+jsonpath "$[0].aborted" == false
 
 # 5. Load initial Balling setpoints
 # [itest->SW_REQ__api__load_balling_set_vals]

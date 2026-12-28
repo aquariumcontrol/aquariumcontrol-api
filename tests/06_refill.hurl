@@ -30,6 +30,7 @@ jsonpath "$[0].timestamp" isString
 jsonpath "$[0].duration" toFloat == 5.0
 jsonpath "$[0].volume" toFloat == 2.0
 jsonpath "$[0].errorCode" toInt == 1
+jsonpath "$[0].aborted" == true
 
 # 4. Query refill log by specific calendar date
 # [itest->SW_REQ__api__load_refill_log]
@@ -40,6 +41,7 @@ HTTP 200
 [Asserts]
 jsonpath "$" count == 1
 jsonpath "$[0].volume" toFloat == 2.0
+jsonpath "$[0].aborted" == true
 
 # 5. Load current refill controller state from RAM-disk (or mock fallback)
 # [itest->SW_REQ__api__load_refill_state]

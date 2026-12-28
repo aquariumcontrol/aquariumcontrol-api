@@ -132,7 +132,7 @@ switch ($action) {
             // Logic for a specific date (Basis for Paging)
             // Use DATE() to compare only the date part of the timestamp
             $stmt = $conn->prepare("
-                SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label 
+                SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label, b.aborted 
                 FROM balling_log AS b 
                 LEFT JOIN balling_set_vals AS s ON b.pump_id = s.pump_id 
                 WHERE DATE(b.timestamp) = ? 
@@ -143,7 +143,7 @@ switch ($action) {
             $res = $stmt->get_result();
         }
         else {    
-            $sql = "SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label 
+            $sql = "SELECT b.timestamp, b.pump_id, b.dosing_volume, s.label, b.aborted 
                     FROM balling_log AS b 
                     LEFT JOIN balling_set_vals AS s ON b.pump_id = s.pump_id 
                     WHERE b.timestamp > (NOW() - INTERVAL $interval) 
@@ -151,7 +151,12 @@ switch ($action) {
         
             $res = $conn->query($sql);
         }
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+        foreach ($rows as &$row) {
+            $row['aborted'] = (bool)$row['aborted'];
+        }
+        unset($row);
+        sendJson($rows);
         break;
 
     // [impl->SW_REQ__api__load_balling_set_vals]
@@ -209,7 +214,7 @@ switch ($action) {
             // Logic for a specific date (Basis for Paging)
             // Use DATE() to compare only the date part of the timestamp
             $stmt = $conn->prepare("
-                SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
+                SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id, fl.aborted 
                 FROM feed_log AS fl 
                 LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
                 WHERE DATE(fl.timestamp) = ? 
@@ -220,7 +225,7 @@ switch ($action) {
             $res = $stmt->get_result();
         }
         else {
-            $sql = "SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id 
+            $sql = "SELECT fl.timestamp, fl.feeder_on_time, fp.profile_name, fl.profile_id, fl.aborted 
                     FROM feed_log AS fl 
                     LEFT JOIN feed_profiles AS fp ON fl.profile_id = fp.profile_id 
                     WHERE fl.timestamp > (NOW() - INTERVAL $interval) 
@@ -228,7 +233,12 @@ switch ($action) {
         
             $res = $conn->query($sql);
         }
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+        foreach ($rows as &$row) {
+            $row['aborted'] = (bool)$row['aborted'];
+        }
+        unset($row);
+        sendJson($rows);
         break;
 
     // [impl->SW_REQ__api__load_feed_profiles]
@@ -450,7 +460,7 @@ switch ($action) {
             // Logic for a specific date (Basis for Paging)
             // Use DATE() to compare only the date part of the timestamp
             $stmt = $conn->prepare("
-                SELECT timestamp, duration, volume, error_code 
+                SELECT timestamp, duration, volume, error_code, aborted 
                 FROM refill_log 
                 WHERE DATE(timestamp) = ? 
                 ORDER BY timestamp DESC
@@ -460,10 +470,15 @@ switch ($action) {
             $res = $stmt->get_result();
         }
         else {
-            $sql = "SELECT timestamp, duration, volume, error_code FROM refill_log WHERE Timestamp > (NOW() - INTERVAL $interval)";
+            $sql = "SELECT timestamp, duration, volume, error_code, aborted FROM refill_log WHERE Timestamp > (NOW() - INTERVAL $interval)";
             $res = $conn->query($sql);
         }
-        sendJson($res->fetch_all(MYSQLI_ASSOC));
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+        foreach ($rows as &$row) {
+            $row['aborted'] = (bool)$row['aborted'];
+        }
+        unset($row);
+        sendJson($rows);
         break;
 
     // [impl->SW_REQ__api__load_refill_state]

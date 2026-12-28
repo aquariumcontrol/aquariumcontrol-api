@@ -30,6 +30,7 @@ jsonpath "$[0].timestamp" isString
 jsonpath "$[0].feederOnTime" toFloat == 5.0
 jsonpath "$[0].profileId" toInt == 1
 jsonpath "$[0].profileName" == "mock"
+jsonpath "$[0].aborted" == false
 
 # 4. Query feed log for specific calendar date
 # [itest->SW_REQ__api__load_feed_log]
@@ -40,6 +41,7 @@ HTTP 200
 [Asserts]
 jsonpath "$" count == 1
 jsonpath "$[0].profileName" == "mock"
+jsonpath "$[0].aborted" == false
 
 # 5. Load initial feed profiles (verifies snake_case -> camelCase conversion)
 # [itest->SW_REQ__api__load_feed_profiles]

@@ -36,8 +36,9 @@ feed schedule management in :need:`COMP__api__rest_service`.
    :version: 1
 
    When invoked with ``action=load_feed_log``, ``api.php`` shall return
-   ``timestamp``, ``feeder_on_time``, ``profile_id``, and the left-joined
-   ``feed_profiles.profile_name`` as a ``camelCase`` JSON array:
+   ``timestamp``, ``feeder_on_time``, ``profile_id``, the left-joined
+   ``feed_profiles.profile_name``, and the boolean ``aborted`` flag as a
+   ``camelCase`` JSON array:
 
    * When query parameter ``date`` (``YYYY-MM-DD``) is provided, it shall filter
      entries whose timestamp matches that calendar date using a prepared

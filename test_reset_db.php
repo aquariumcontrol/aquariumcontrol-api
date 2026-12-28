@@ -130,9 +130,9 @@ $conn->query($query_feed_profile);
 
 $conn->query("INSERT INTO feed_schedule VALUES ('" . date("Y-m-d") . " 10:00:00', 1, 0, 1)");
 
-$conn->query("INSERT INTO refill_log VALUES ('" . date("Y-m-d") . " 10:00:00', 5.0, 2.0, 1)");
-$conn->query("INSERT INTO feed_log VALUES ('" . date("Y-m-d") . " 12:00:00', 5.0, 1)");
-$conn->query("INSERT INTO balling_log VALUES ('" . date("Y-m-d") . " 12:00:00', 1, 2.0)");
+$conn->query("INSERT INTO refill_log (timestamp, duration, volume, error_code, aborted) VALUES ('" . date("Y-m-d") . " 10:00:00', 5.0, 2.0, 1, 1)");
+$conn->query("INSERT INTO feed_log (timestamp, feeder_on_time, profile_id, aborted) VALUES ('" . date("Y-m-d") . " 12:00:00', 5.0, 1, 0)");
+$conn->query("INSERT INTO balling_log (timestamp, pump_id, dosing_volume, aborted) VALUES ('" . date("Y-m-d") . " 12:00:00', 1, 2.0, 0)");
 $conn->query("INSERT INTO data (timestamp, water_temperature, water_temperature_filtered, ph_value, ph_value_filtered, conductivity, conductivity_filtered, refill_in_progress, tank_level_switch_position, tank_level_switch_invalid, tank_level_switch_position_stabilized, surface_ventilation_status, ambient_temperature, ambient_humidity, heater_status) VALUES ('" . date("Y-m-d") . " 12:00:00', 25.0, 25.5, 7.0, 7.5, 50000, 65000, 1, 1, 0, 1, 0, 22.0, 50.0, 1)");
 
 echo json_encode(["status" => "reset_complete"]);
